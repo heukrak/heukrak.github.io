@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>흑락 아지트</title>
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#12141c">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="흑락 아지트">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<style>
+  html, body { margin:0; height:100%; background:#12141c; color:#c9cde0; font-family:system-ui, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif; overflow:hidden; }
+  body { box-sizing:border-box; padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left); }
+  iframe { position:relative; display:block; width:100%; height:100%; border:0; background:transparent; }
+  #wait { position:fixed; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:14px; padding:24px; text-align:center; font-size:14px; line-height:1.6; }
+  #wait img { width:84px; height:84px; border-radius:20px; }
+  #wait a { color:#e0b341; }
+</style>
+</head>
+<body>
+<div id="wait"><img src="icon-192.png" alt=""><span id="msg">흑락 아지트를 여는 중...</span><a id="direct" hidden>바로 열기</a></div>
+<script>
+  // 웹 앱 주소 (/exec 로 끝나는 주소)
+  const SITE = 'https://script.google.com/macros/s/AKfycbxORWKtHbro-AGfKz587Z-ZCAC-KovsFC-auy5Nw5XiRWhDwev7GIrdDVzwQyHD9875RA/exec';
+
+  const msg = document.getElementById('msg'), direct = document.getElementById('direct');
+  if (!/^https:\/\/script\.google\.com\/.+\/exec$/.test(SITE.trim())) {
+    msg.textContent = '웹 앱 주소가 아직 설정되지 않았습니다. index.html 의 SITE 값을 /exec 로 끝나는 주소로 바꿔 주세요.';
+  } else {
+    direct.href = SITE.trim();
+    const f = document.createElement('iframe');
+    f.title = '흑락 아지트';
+    f.allow = 'clipboard-read; clipboard-write; autoplay; fullscreen';
+    f.onload = () => { document.getElementById('wait').hidden = true; document.getElementById('wait').style.display = 'none'; };
+    f.src = SITE.trim();
+    document.body.append(f);
+    setTimeout(() => { direct.hidden = false; }, 8000);   // 오래 걸리면 직접 여는 링크를 보여줌
+  }
+</script>
+</body>
+</html>
