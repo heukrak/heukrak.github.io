@@ -38,6 +38,17 @@
     f.title = '흑락 아지트';
     f.allow = 'clipboard-read; clipboard-write; autoplay; fullscreen';
     f.onload = () => { document.getElementById('wait').hidden = true; document.getElementById('wait').style.display = 'none'; };
+    // 아이폰에서도 로그인이 유지되도록 입장·로그인 확인값을 이 페이지가 보관. 안쪽 아지트 화면이 보낸 요청만 받음
+    const KEYS = ['guild_token', 'guild_account'];
+    const mine = w => { try { for (let i = 0; w && i < 6; i++) { if (w === f.contentWindow) return true; if (w === w.parent) return false; w = w.parent; } } catch (e) {} return false; };
+    addEventListener('message', e => {
+      const d = e.data;
+      if (!d || d.agit !== 1 || !/^https:\/\/[a-z0-9-]+\.googleusercontent\.com$/.test(e.origin) || !mine(e.source)) return;
+      try {
+        if (d.act === 'get') e.source.postMessage({ agit: 1, kept: Object.fromEntries(KEYS.map(k => [k, localStorage.getItem(k) || ''])) }, e.origin);
+        else if (d.act === 'set' && KEYS.includes(d.k)) { if (d.v) localStorage.setItem(d.k, String(d.v).slice(0, 2000)); else localStorage.removeItem(d.k); }
+      } catch (err) {}
+    });
     f.src = SITE.trim();
     document.body.append(f);
     setTimeout(() => { direct.hidden = false; }, 8000);   // 오래 걸리면 직접 여는 링크를 보여줌
