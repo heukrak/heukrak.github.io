@@ -2,7 +2,7 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
-<meta name="ui" content="5">
+<meta name="ui" content="6">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>heukrak overlay</title>
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src file: data:; base-uri file:; font-src file:; style-src-elem 'unsafe-inline' file:">
@@ -75,7 +75,7 @@
   /* 새 업데이트 */
   .upd { position:relative; flex:none; display:flex; align-items:center; gap:10px; padding:9px 9px 9px 14px; background:linear-gradient(100deg,#bff0ff,#7fdcff); color:#06283a; } .upd b { flex:1; font-size:14.5px; font-weight:800; letter-spacing:-.2px; } .upd button { flex:none; height:31px; padding:0 14px; border:0; border-radius:8px; background:#06283a; color:#fff; font-weight:700; } .upd button:hover { background:#0f4a68; }
   /* 알림 */
-  .bell { position:absolute; z-index:3; top:37px; right:6px; width:272px; padding:11px 12px; border:1px solid #2f7ea1; border-radius:9px; background:#0c2234; box-shadow:0 6px 18px rgba(0,0,0,.5); font-size:12.5px; } .bell, .ring { -webkit-app-region:no-drag; }
+  .bell { position:absolute; z-index:3; top:37px; right:6px; width:286px; padding:11px 12px; border:1px solid #2f7ea1; border-radius:9px; background:#0c2234; box-shadow:0 6px 18px rgba(0,0,0,.5); font-size:12.5px; } .bell, .ring { -webkit-app-region:no-drag; }
   .bell > div { display:flex; align-items:center; gap:9px; } .bell > div + div { margin-top:9px; } .bell > div > span { width:40px; flex:none; } .bell input { flex:1; min-width:0; margin:0; accent-color:var(--fire); }
   .seg { flex:1; display:grid; grid-template-columns:repeat(5,1fr); } .seg button { height:27px; padding:0; border:1px solid #28506a; border-left-width:0; background:#10293b; color:var(--mist); font-size:12px; } .seg button:first-child { border-left-width:1px; border-radius:7px 0 0 7px; } .seg button:last-child { border-radius:0 7px 7px 0; } .seg .on { background:#a9e9ff; color:#08202e; font-weight:700; }
   .try { height:27px; padding:0 9px; border:1px solid #28506a; border-radius:7px; background:#10293b; font-size:12px; }
@@ -87,18 +87,38 @@
   .calm.ringing::before { border-color:#ffc454; box-shadow:inset 0 0 22px rgba(255,196,84,.55); animation-iteration-count:6; animation-fill-mode:forwards; }
 
   .ring.night { border-color:#8fb8ff; background:linear-gradient(100deg,#24407e,#152650); } .ring.night span { color:#d3e2ff; } .ring.night button { color:#1b3268; } .moonlit.ringing::before { border-color:#8fb8ff; box-shadow:inset 0 0 22px rgba(120,165,255,.55); }
-  .bell, .dim { z-index:6; } .bell select { height:28px; padding:0 6px; border:1px solid #28506a; border-radius:7px; background:#10293b; color:var(--moon); font:inherit; font-size:12.5px; } .bell em { font-style:normal; font-size:11.5px; color:var(--mist); }
+  .bell, .dim { z-index:6; } .bell select { height:28px; padding:0 6px; border:1px solid #28506a; border-radius:7px; background:#10293b; color:var(--moon); font:inherit; font-size:12.5px; } .bell em.bad { color:#ffaaad; } .bell em { font-style:normal; font-size:11.5px; color:var(--mist); }
 
   /* 처음 켤 때 */
   .hello { position:absolute; z-index:3; inset:150px 0 0; display:flex; flex-direction:column; align-items:center; padding:54px 34px 20px; background:linear-gradient(#0d2235,var(--night) 40%,var(--ink)); text-align:center; } .hello b { font:400 27px/1.3 T,serif; color:#fff; text-shadow:0 0 22px rgba(95,212,255,.6); } .hello p { white-space:pre-line; margin:9px 0 24px; color:#b4cad8; font-size:13px; line-height:1.6; word-break:keep-all; }
   .hello input { width:100%; height:46px; padding:0 14px; border:1px solid #2f7ea1; border-radius:10px; background:var(--ink); text-align:center; font-size:17px; font-weight:650; user-select:text; } .hello input::placeholder { color:#6f8798; font-weight:500; } .hello button:not(.later) { width:100%; height:44px; margin-top:10px; border:0; border-radius:10px; background:#a9e9ff; color:#08202e; font-size:15px; font-weight:800; } .hello button:not(.later):hover { background:#cdf3ff; } .later { margin-top:16px; padding:4px 8px; border:0; background:none; color:#93abbc; font-size:12.5px; text-decoration:underline; text-underline-offset:3px; } .later:hover { color:#fff; }
 
   /* 목록 편집 */
-  .elist { display:block; margin:6px 13px 4px; padding:6px 0; border:0; background:none; color:#9fdcf5; font-size:12.5px; text-decoration:underline; text-underline-offset:3px; } .elist:hover { color:#fff; }
-  .ehead { position:sticky; top:0; z-index:2; display:flex; align-items:center; gap:10px; padding:9px 9px 9px 13px; border-bottom:1px solid #2f7ea1; background:#0f2c41; } .ehead span { flex:1; font-size:12px; line-height:1.45; color:#c9e2f0; word-break:keep-all; } .ehead button { flex:none; height:30px; padding:0 12px; border:0; border-radius:7px; background:#a9e9ff; color:#08202e; font-weight:700; font-size:12.5px; }
+  .ehead { position:sticky; top:0; z-index:2; display:flex; align-items:center; gap:10px; padding:9px 9px 9px 13px; border-bottom:1px solid #2f7ea1; background:#0f2c41; } .ehead span { flex:1; font-size:12px; line-height:1.45; color:#c9e2f0; white-space:pre-line; word-break:keep-all; } .ehead button { flex:none; height:30px; padding:0 12px; border:0; border-radius:7px; background:#a9e9ff; color:#08202e; font-weight:700; font-size:12.5px; }
   .row.erow { padding-left:3px; } .erow.slide { transition:transform .14s ease; } .grip { flex:none; display:grid; place-items:center; width:30px; height:36px; padding:0; border:0; border-radius:7px; background:none; color:#7fa3b8; cursor:grab; touch-action:none; } .grip:hover { background:rgba(95,212,255,.12); color:#fff; } .grip svg { width:17px; height:17px; pointer-events:none; }
   .erow.dragging { z-index:1; background:#17486a; box-shadow:0 6px 20px rgba(0,0,0,.55); border-radius:8px; border-color:transparent; } .dragging .grip { cursor:grabbing; }
-  .ever { flex:none; height:28px; padding:0 9px; border:1px solid #28506a; border-radius:7px; background:none; color:var(--mist); font-size:12px; } .ever:hover { color:#fff; border-color:var(--fire); } .ever.on { border-color:#8fe3ff; background:#a9e9ff; color:#08202e; font-weight:700; }
+
+  /* 전체 표: 여기에서만 완료, 패스를 체크 */
+  .tb { width:100%; border-collapse:separate; border-spacing:0; table-layout:fixed; } .tb .lab { width:118px; } .tb.many .lab { width:90px; }
+  .tb thead th { position:sticky; top:0; z-index:2; padding:6px 1px; border-bottom:1px solid #24475e; background:#0b1c2b; } .tb thead th:first-child { padding:6px 2px 6px 9px; }
+  .who { display:block; width:100%; padding:2px 1px; border:0; border-radius:6px; background:none; overflow:hidden; } .who:hover { background:#16465f; } .who b { display:block; font-size:12px; font-weight:700; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; } .who small { display:block; color:var(--mist); font-size:11px; font-variant-numeric:tabular-nums; } .who.fin small { color:#ffb3b5; } .many .who b { font-size:11.5px; letter-spacing:-.4px; }
+  .brush { display:flex; } .brush button { flex:1; max-width:46px; height:30px; padding:0; border:1px solid #28506a; background:#10293b; color:var(--mist); font-size:12px; } .brush button:first-child { border-radius:7px 0 0 7px; border-right:0; } .brush button:last-child { border-radius:0 7px 7px 0; } .brush .on { border-color:#8fe3ff; background:#a9e9ff; color:#08202e; font-weight:700; }
+  .tb tbody th { padding:5px 4px 5px 13px; border-bottom:1px solid var(--line); text-align:left; font-weight:500; } .many tbody th { padding-left:9px; } .tb tbody th b { display:block; font-size:13.5px; font-weight:650; letter-spacing:-.3px; word-break:keep-all; line-height:1.25; } .many tbody th b { font-size:12.5px; } .tb tbody th small { display:block; white-space:pre-line; margin-top:1px; color:var(--mist); font-size:11px; line-height:1.3; word-break:keep-all; } .tb small.warn { color:#ffd27a; } .tb small.max { color:#ff9b9f; font-weight:700; }
+  .tb td { height:46px; padding:0; border-bottom:1px solid var(--line); text-align:center; } .tb td.na { color:#3e5566; }
+  .tb tr.now th { box-shadow:inset 3px 0 var(--fire); } .tb tr.now { background:linear-gradient(90deg,rgba(95,212,255,.2),rgba(95,212,255,.03)); } .tb tr.now th b { color:#fff; } .tb tr.now small { color:#aeeaff; } .tb tr.fin th b { color:#7f97a7; font-weight:500; } .tb tr.fin th small { color:#6f8798; }
+  .ck { display:flex; flex-direction:column; align-items:center; justify-content:center; width:100%; height:46px; padding:0; border:0; background:none; } .ck i { display:grid; place-items:center; width:28px; height:28px; border:1.5px solid #2f7ea1; border-radius:8px; background:#0d2a3a; font-style:normal; font-size:11.5px; color:#8ba3b3; } .ck:hover i { border-color:var(--fire); background:#185372; } .ck:active i { transform:translateY(1px); }
+  .ck.y i { width:40px; height:40px; border:0; background:url(seal.png) center/auto 37px no-repeat; transform:rotate(-5deg); } .ck.y:hover i { opacity:.7; } .ck.p i { border-color:transparent; background:none; } .ck.p:hover i { background:#22384a; } .ck.stamp i { animation:stamp .28s cubic-bezier(.2,.9,.3,1); }
+  .skip .ck:not(.y):not(.p) i { border-style:dashed; border-color:#7f97a7; background:none; } .skip .ck:not(.y):not(.p):hover i { background:#22384a; }
+  .ck em { margin-top:3px; font-style:normal; font-size:12px; font-weight:700; line-height:1; letter-spacing:-.3px; white-space:nowrap; color:#e6f4fb; font-variant-numeric:tabular-nums; } .ck em.warn { color:#ffd27a; } .ck em.max { color:#ff9b9f; font-weight:800; } .tb .two td, .tb .two .ck { height:58px; } .two .ck.y i { width:32px; height:32px; background-size:auto 31px; } .ck.sel i { border-color:#a9e9ff; box-shadow:0 0 0 3px rgba(95,212,255,.3); }
+  .tb tr.shop th { padding:11px 13px 4px; border:0; font-family:T,serif; font-size:14.5px; color:#c9e2f0; } .tb tr.shop i { margin-left:6px; font:500 11.5px B,sans-serif; color:var(--mist); } .tb tr.ask td { height:auto; text-align:left; }
+  .tip { padding:9px 13px 4px; color:var(--mist); font-size:11.5px; line-height:1.5; word-break:keep-all; }
+  /* 캐릭터 탭: 할 숙제를 켜고 끄기 */
+  .tog { flex:none; position:relative; width:42px; height:24px; margin:0 3px; padding:0; border:1px solid #3a5a6e; border-radius:12px; background:#0b1a27; transition:background .15s; } .tog::after { content:''; position:absolute; left:3px; top:3px; width:16px; height:16px; border-radius:50%; background:#7f97a7; transition:left .15s; } .tog.on { border-color:#8fe3ff; background:#2a8fb8; } .tog.on::after { left:21px; background:#fff; } .tog:hover { border-color:var(--fire); }
+  .del.sure { width:auto; padding:0 6px; color:#ff9ea2; font-size:12px; font-weight:700; } .erow.shopr .grip { width:24px; margin-left:-2px; }
+  .new { margin:12px 13px 6px; padding:11px; border:1px solid #21435a; border-radius:9px; background:rgba(6,11,19,.45); } .new b { display:block; margin-bottom:8px; font:400 15px T,serif; color:#c9e2f0; } .new input[type=text] { width:100%; height:32px; padding:0 10px; border:1px solid #28506a; border-radius:7px; background:var(--ink); } .new input::placeholder, .tmr input::placeholder { color:#7f97a7; } .new > div { display:flex; align-items:center; gap:8px; margin-top:7px; } .new .seg { grid-template-columns:none; grid-auto-flow:column; grid-auto-columns:1fr; } .new .go { flex:none; height:29px; padding:0 14px; border:0; border-radius:7px; background:#a9e9ff; color:#08202e; font-weight:700; font-size:12.5px; } .new label { display:flex; align-items:center; gap:6px; margin-top:8px; font-size:12px; color:#c9dbe6; } .new label input { margin:0; accent-color:var(--fire); }
+  /* 타이머 */
+  .tmr { display:block; } .bell.tmr > div + div { margin-top:8px; } .tmr input { height:29px; padding:0 9px; border:1px solid #28506a; border-radius:7px; background:var(--ink); } .tmr .min { flex:none; width:62px; text-align:center; } .tmr .seg { grid-template-columns:repeat(4,1fr); } .tmr .seg button { color:var(--moon); } .tmr .seg button:hover { background:#1d4560; } .tmr p { flex:1; min-width:0; margin:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; font-weight:700; } .tmr p small { margin-left:6px; font-weight:500; color:var(--mist); }
+  .next .mine span::before { content:''; display:inline-block; width:8px; height:8px; margin-right:7px; border-radius:50%; background:#ffd27a; vertical-align:1px; } .next .mine b { color:#ffe2a8; text-shadow:0 0 14px rgba(255,196,84,.5); }
 
   /* 레이드 티켓 */
   .row small.warn { color:#ffd27a; } .row small.max { color:#ff9b9f; font-weight:700; } .row.tkwarn:not(.done) { background:linear-gradient(90deg,rgba(255,196,84,.2),transparent 75%); box-shadow:inset 3px 0 #ffc454; } .row.tkmax:not(.done) { background:linear-gradient(90deg,rgba(220,40,48,.34),transparent 80%); box-shadow:inset 3px 0 #e0353c; } .edit { margin-left:7px; padding:0; border:0; background:none; color:#9fdcf5; font-size:11.5px; text-decoration:underline; text-underline-offset:3px; } .edit:hover { color:#fff; }
@@ -125,7 +145,6 @@
     { id: 'd3', n: '특별 비경', s: '1시간' },
     { id: 'd4', n: '환영비무', s: '무료 도전 3회' },
     { id: 'd5', n: '필드 보스', s: '21:00 시작', at: [21, 0] },
-    { id: 'd6', n: '만귀비경', s: '1회' },
     { id: 'd10', n: '레이드', s: '', tk: 1 },
     { id: 'd12', n: '낙화의 전장', s: '22:00 요화선녀', at: [22, 0], notDow: 2 }
   ], WEEKLY = [
@@ -145,13 +164,23 @@
     ['잡화 (복분이)', 'w', [['s14', '전설 장비 강화 비법서', 20], ['s15', '천요석', 10], ['s16', '도술 강화 요령서', 10], ['s17', '전설 가호의 정수', 20]]]
   ];
   const KEY = 'heukrak_overlay_2', OLD = 'heukrak_overlay_1';
-  let D = load(), S = D.cs[D.cur], tab = 'd', picking = false, small = false, seen = '', fresh = '', guild = null, linked = false, linking = false, linkMsg = '', dimming = false, fresher = false, editing = false, drag = null, asking = '', askN = 1, naming = '', sure = false, belling = false, ring = null;
+  let D = load(), S = D.cs[D.cur], all = true, brush = 'y', askC = '', delId = '', newP = '', newAll = true, timing = false, tab = 'd', small = false, seen = '', fresh = '', guild = null, linked = false, linking = false, linkMsg = '', dimming = false, fresher = false, drag = null, asking = '', askN = 1, naming = '', sure = false, belling = false, ring = null;
   /** 캐릭터 하나의 기록 */
-  function blank(o, id, name) { return { id, name, done: o.done || {}, buy: o.buy || {}, mine: Array.isArray(o.mine) ? o.mine : [], tk: o.tk && Number.isInteger(o.tk.n) && o.tk.d ? o.tk : null, ord: Array.isArray(o.ord) ? o.ord : [], off: o.off || {} }; }
+  function blank(o, id, name) { return { id, name, done: o.done || {}, buy: o.buy || {}, tk: o.tk && Number.isInteger(o.tk.n) && o.tk.d ? o.tk : null, off: o.off || {} }; }
+  /** 순서(ord)와 직접 만든 숙제(mine)는 모든 캐릭터가 같이 씀. 할지 말지는 캐릭터마다 off 로 정함 */
   function load() {
-    const get = k => { try { return JSON.parse(localStorage.getItem(k)); } catch (e) { return null; } }, o = get(KEY), old = get(OLD);
-    if (o && Array.isArray(o.cs) && o.cs.length) { const cs = o.cs.filter(Boolean).map((c, i) => blank(c, c.id || 'c' + i, String(c.name || '캐릭터').slice(0, 10))); return { cs, cur: cs[o.cur] ? o.cur : 0, asked: !!o.asked || cs[0].name !== '본캐' }; }
-    return { cs: [blank(old || {}, 'c0', '본캐')], cur: 0 };   // 부캐가 생기기 전의 기록은 본캐로 옮김
+    const get = k => { try { return JSON.parse(localStorage.getItem(k)); } catch (e) { return null; } }, arr = v => (Array.isArray(v) ? v.filter(Boolean) : []);
+    let o = get(KEY); if (!o || !arr(o.cs).length) o = { cs: [Object.assign({}, get(OLD), { id: 'c0', name: '본캐' })] };   // 부캐가 생기기 전의 기록은 본캐로 옮김
+    const raw = arr(o.cs), cs = raw.map((c, i) => blank(c, c.id || 'c' + i, String(c.name || '캐릭터').slice(0, 10))), mine = arr(o.mine);
+    if (!o.v) {   // 캐릭터마다 따로 있던 직접 만든 숙제를 하나로 모음. 이름이 같으면 같은 숙제로 봄
+      try { if (localStorage.getItem(KEY)) localStorage.setItem(KEY + '_old', localStorage.getItem(KEY)); } catch (e) {}
+      raw.forEach((c, i) => arr(c.mine).forEach(x => {
+        const m = mine.find(y => y.n === x.n && y.c === x.c), me = cs[i];
+        if (!m) { mine.push({ id: x.id, n: x.n, c: x.c }); cs.forEach((q, j) => { if (j !== i) q.off[x.id] = 1; }); return; }
+        if (!me.off[x.id]) delete me.off[m.id]; if (me.done[x.id]) { me.done[m.id] = me.done[x.id]; delete me.done[x.id]; }
+      }));
+    }
+    return { v: 2, cs, mine, ord: arr(o.ord || raw[0].ord), cur: cs[o.cur] ? o.cur : 0, asked: !!o.asked || cs[0].name !== '본캐' };
   }
   function save() { try { localStorage.setItem(KEY, JSON.stringify(D)); } catch (e) {} }
 
@@ -174,21 +203,27 @@
   const atToday = (x, t) => Math.floor((t + KST) / DAY) * DAY - KST + x.at[0] * H + x.at[1] * 60e3;
 
   /* 항목 */
-  const own = c => S.mine.filter(x => x.c === c).map(x => ({ id: x.id, n: x.n, s: '', mine: 1 }));
+  const own = c => D.mine.filter(x => x.c === c).map(x => (c === 's' ? { id: x.id, n: x.n, s: '', mine: 1, q: 1, c: x.p || 'w', shop: '직접 추가' } : { id: x.id, n: x.n, s: x.once ? '한 번만' : '', mine: 1, once: x.once }));
+  /** 한 번만 하는 숙제: 끝낸 다음 날부터 안 나옴 */
+  const spent = (x, t) => { const d = S.done[x.id]; return !!x.once && !!d && d.n > 0 && d.k !== dayKey(t); };
   const tasks = c => (c === 'd' ? DAILY : WEEKLY).concat(own(c));
   const goods = () => SHOP.flatMap(([shop, c, L]) => L.map(([id, n, max, step]) => ({ id, n, max, step, shop, c, q: S.buy[id] || 0 })));
   const got = (x, c, t) => { const d = S.done[x.id]; return d && d.k === keyOf(c, t, x) ? d.n : 0; };
   const need = x => (x.step ? x.q : 1);
   const isDone = (x, c, t) => got(x, c, t) >= need(x), passed = (x, c, t) => { const d = S.done[x.id]; return !!d && !!d.p && d.k === keyOf(c, t, x); };
   /** 직접 정한 순서대로. 순서에 없는 것(새로 생긴 숙제)은 원래 순서로 맨 뒤 */
-  const sorted = L => { const at = x => { const i = S.ord.indexOf(x.id); return i < 0 ? 1e6 : i; }; return L.map((x, i) => [x, at(x), i]).sort((a, b) => a[1] - b[1] || a[2] - b[2]).map(v => v[0]); };
+  const sorted = L => { const at = x => { const i = D.ord.indexOf(x.id); return i < 0 ? 1e6 : i; }; return L.map((x, i) => [x, at(x), i]).sort((a, b) => a[1] - b[1] || a[2] - b[2]).map(v => v[0]); };
   const group = x => (x.shop ? x.c + x.shop : '');
   /** 살 것은 상점 순서는 그대로 두고 같은 상점 안에서만 정렬 */
   const shopSorted = L => { const g = [...new Set(L.map(group))]; return g.flatMap(k => sorted(L.filter(x => group(x) === k))); };
   function lists(t) {
-    const sh = goods().filter(x => x.q), own2 = own('s').map(x => Object.assign(x, { c: 'w', q: 1, shop: '직접 추가' })), row = (x, c) => ({ x, c, done: isDone(x, c, t), pass: passed(x, c, t) });
-    return { d: sorted(tasks('d')).filter(x => !S.off[x.id] && (x.notDow === undefined || x.notDow !== k5(t).getUTCDay())).map(x => row(x, 'd')), w: sorted(tasks('w')).filter(x => !S.off[x.id]).map(x => row(x, 'w')), s: shopSorted(sh.concat(own2)).map(x => row(x, x.c)) };
+    const sh = goods().filter(x => x.q), own2 = own('s').filter(x => !S.off[x.id]), row = (x, c) => ({ x, c, done: isDone(x, c, t), pass: passed(x, c, t) });
+    return { d: sorted(tasks('d')).filter(x => !S.off[x.id] && !spent(x, t) && (x.notDow === undefined || x.notDow !== k5(t).getUTCDay())).map(x => row(x, 'd')), w: sorted(tasks('w')).filter(x => !S.off[x.id]).map(x => row(x, 'w')), s: shopSorted(sh.concat(own2)).map(x => row(x, x.c)) };
   }
+  /** 지금 탭의 모든 항목 (켜고 끈 것과 상관없이, 정한 순서대로) */
+  const master = () => (tab === 's' ? shopSorted(goods().concat(own('s'))) : sorted(tasks(tab)));
+  /** 모든 캐릭터가 끝낸 '한 번만' 숙제는 다음 날 지움 */
+  function prune(t) { const n = D.mine.length; D.mine = D.mine.filter(x => { if (!x.once) return true; const v = D.cs.map(c => as(c, () => (spent(x, t) ? 2 : S.off[x.id] ? 1 : 0))); return v.includes(0) || !v.includes(2); }); if (D.mine.length !== n) save(); }
   /* 레이드 티켓: 매일 05:00에 1장씩, 10장까지 참. 저장한 날의 수량(n)에서 지난 날수만큼 더해 계산 */
   const TMAX = 10;
   const tickets = t => { if (!S.tk) return null; const d = Math.max(0, Math.round((Date.parse(dayKey(t)) - Date.parse(S.tk.d)) / DAY)); return S.tk.n >= TMAX ? S.tk.n : Math.min(TMAX, S.tk.n + d); };
@@ -201,20 +236,19 @@
 
   /* 캐릭터 */
   const CMAX = 6, as = (c, f) => { const o = S; S = c; try { return f(); } finally { S = o; } };
-  const pick = i => { D.cur = i; S = D.cs[i]; asking = ''; picking = false; editing = false; naming = ''; save(); draw(); };
-  function charBar(t) {
-    const b = el('div', 'chars'); D.cs.forEach((c, i) => {
-      const L = as(c, () => lists(t).d), a = L.filter(r => r.done || r.pass).length, on = i === D.cur, k = btn((on ? 'on' : '') + (L.length && a === L.length ? ' fin' : ''), c.name, () => { if (!on) return pick(i); naming = naming === 'edit' ? '' : 'edit'; sure = false; draw(); focusName(); }, c.name + (on ? ' 이름 바꾸기' : ' 보기')); k.setAttribute('aria-pressed', on); if (on) k.title = '한 번 더 누르면 이름을 바꾸거나 삭제할 수 있어요';
-      k.append(el('small', '', a + '/' + L.length)); b.append(k);
-    });
+  const pick = i => { all = i < 0; if (!all) D.cur = i; S = D.cs[D.cur]; asking = ''; naming = ''; delId = ''; save(); draw(); };
+  function charBar() {
+    const b = el('div', 'chars'), a = btn(all ? 'on' : '', '전체', () => pick(-1), '전체 표 보기'); a.setAttribute('aria-pressed', all); b.append(a);
+    D.cs.forEach((c, i) => { const on = !all && i === D.cur, k = btn(on ? 'on' : '', c.name, () => { if (!on) return pick(i); rename(); }, c.name + (on ? ' 이름 바꾸기' : ' 숙제 고르기')); k.setAttribute('aria-pressed', on); b.append(k); });
     if (D.cs.length < CMAX) b.append(btn('plus', D.cs.length > 1 ? '+' : '+ 부캐', () => { naming = naming === 'add' ? '' : 'add'; draw(); focusName(); }, '부캐 추가'));
     return b;
   }
+  const rename = () => { naming = naming === 'edit' ? '' : 'edit'; sure = false; draw(); focusName(); };
   const focusName = () => { const i = root.querySelector('.name input'); if (i) { i.focus(); i.select(); } };
   function nameBox() {
     const add = naming === 'add', b = el('form', 'name'), i = el('input'), k = el('button', '', add ? '추가' : '저장'); i.maxLength = 10; i.value = add ? '부캐 ' + D.cs.length : S.name; i.setAttribute('aria-label', '캐릭터 이름'); k.type = 'submit'; b.append(i, k);
-    if (!add && D.cs.length > 1) b.append(btn('rm', sure ? '정말 삭제' : '삭제', () => { if (!sure) { sure = true; return draw(); } D.cs.splice(D.cur, 1); sure = false; pick(Math.max(0, D.cur - 1)); }, S.name + ' 삭제'));
-    b.onsubmit = e => { e.preventDefault(); const n = i.value.trim(); if (!n) return i.focus(); if (add) { D.cs.push(blank({ ord: D.cs[0].ord.slice(), off: Object.assign({}, D.cs[0].off) }, 'c' + Date.now(), n)); pick(D.cs.length - 1); } else { naming = ''; change(() => { S.name = n; }); } };
+    if (!add && D.cs.length > 1) b.append(btn('rm', sure ? '정말 삭제' : '캐릭터 삭제', () => { if (!sure) { sure = true; return draw(); } D.cs.splice(D.cur, 1); sure = false; D.cur = Math.max(0, D.cur - 1); pick(D.cur); }, S.name + ' 삭제'));
+    b.onsubmit = e => { e.preventDefault(); const n = i.value.trim(); if (!n) return i.focus(); if (add) { D.cs.push(blank({ off: Object.assign({}, D.cs[0].off) }, 'c' + Date.now(), n)); pick(D.cs.length - 1); } else { naming = ''; change(() => { S.name = n; }); } };
     return b;
   }
 
@@ -238,10 +272,25 @@
     if (guild && guild.start) E.push({ n: guild.name, a: guild.start }); return E;
   }
   function checkBell(t) {
-    if (ring && t > ring.a + 60e3) { ring = null; draw(); }
+    if (ring && t > ring.a + (ring.tm ? 300e3 : 60e3)) { ring = null; draw(); }
+    const T = !ring && timers.filter(x => x.a <= t); if (T && T.length) { timers = timers.filter(x => x.a > t); timerSave(); const R = T.filter(x => t - x.a < H); if (R.length) { ring = { n: R.map(x => x.n).join(', '), a: t, tm: 1 }; chime(); } return draw(); }
     if (!bell.on) return; const E = events(t).filter(e => e.a > t && e.a - t <= bell.min * 60e3 && !rung.includes(e.n + e.a)); if (!E.length) return;
     E.forEach(e => rung.push(e.n + e.a)); rung = rung.slice(-20); try { localStorage.setItem(OLD + '_rung', JSON.stringify(rung)); } catch (e) {}
     ring = { n: E.map(e => e.n).join(', '), a: Math.min(...E.map(e => e.a)) }; chime(); draw();
+  }
+  /* 개인 타이머: 껐다 켜도 이어짐 */
+  let timers = []; try { timers = (JSON.parse(localStorage.getItem(OLD + '_tm')) || []).filter(x => x && x.n && x.a > 0).slice(0, 3); } catch (e) {}
+  const timerSave = () => { try { localStorage.setItem(OLD + '_tm', JSON.stringify(timers)); } catch (e) {} };
+  function timerBox() {
+    const b = el('div', 'bell tmr'), n = el('input'), m = el('input'), row = (...x) => { const d = el('div'); d.append(...x); return d; }, word = v => (v % 60 ? (v > 60 ? Math.floor(v / 60) + '시간 ' : '') + v % 60 + '분' : v / 60 + '시간');
+    const start = v => { v = Math.round(v); if (!(v >= 1)) return m.focus(); v = Math.min(v, 720); timers.push({ n: n.value.trim() || word(v) + ' 타이머', a: Date.now() + v * 60e3 }); timers.sort((x, y) => x.a - y.a); timerSave(); timing = false; draw(); };
+    timers.forEach(x => { const k = new Date(x.a + KST), p = el('p', '', x.n), z = v => String(v).padStart(2, '0'); p.append(el('small', '', z(k.getUTCHours()) + ':' + z(k.getUTCMinutes()) + '에 알림')); b.append(row(p, btn('try', '끄기', () => { timers = timers.filter(y => y !== x); timerSave(); draw(); }, x.n + ' 끄기'))); });
+    if (timers.length < 3) {
+      n.type = m.type = 'text'; n.maxLength = 12; n.placeholder = '이름 (안 써도 돼요)'; n.setAttribute('aria-label', '타이머 이름'); m.className = 'min'; m.maxLength = 3; m.inputMode = 'numeric'; m.placeholder = '분'; m.setAttribute('aria-label', '몇 분 뒤');
+      const g = el('div', 'seg'); [10, 30, 60, 120].forEach(v => g.append(btn('', word(v), () => start(v), word(v) + ' 타이머 시작'))); const go = () => start(Number(m.value.replace(/\D/g, ''))); m.onkeydown = e => { if (e.key === 'Enter') { e.preventDefault(); go(); } };
+      b.append(row(n), row(g), row(el('em', '', '직접 입력'), m, el('em', '', '분 뒤'), btn('try', '시작', go)));
+    } else b.append(row(el('em', '', '타이머는 3개까지 켤 수 있어요')));
+    return b;
   }
   function upBox() { const b = el('div', 'upd'), x = el('b', '', '새 업데이트가 있어요'); b.setAttribute('role', 'status'); b.append(x, btn('', '지금 적용', () => host.apply(), '새 업데이트 지금 적용')); return b; }
   /* 주간 초기화 전날 알림 (소리 없음). [확인]을 누르면 그 주에는 다시 안 뜸 */
@@ -270,10 +319,14 @@
     b.append(x, btn('', '확인', () => { nightOk = dayKey(Date.now()); try { localStorage.setItem(OLD + '_nt', nightOk); } catch (e) {} draw(); }, '자기 전 알림 닫기')); return b;
   }
   function nightSel() { const q = el('select'); q.setAttribute('aria-label', '자기 전 알림 시각'); [[-1, '끔'], [21, '밤 9시'], [22, '밤 10시'], [23, '밤 11시'], [0, '밤 12시'], [1, '새벽 1시'], [2, '새벽 2시']].forEach(([v, n]) => { const o = el('option', '', n); o.value = v; o.selected = v === bell.night; q.append(o); }); q.onchange = () => { bell.night = Number(q.value); nightOk = ''; try { localStorage.removeItem(OLD + '_nt'); } catch (e) {} bellSave(); draw(); }; return q; }
+  /* 단축키로 숨기기, 보이기 (앱 1.3부터). 창을 숨기는 일은 앱(main.js)이 함 */
+  const KEYS = [['', '끔'], ['Ctrl+`', 'Ctrl + `'], ['Ctrl+Shift+H', 'Ctrl + Shift + H'], ['F7', 'F7'], ['F8', 'F8'], ['F9', 'F9'], ['F10', 'F10']]; let hot = 'Ctrl+`', keyBad = false; try { const v = localStorage.getItem(OLD + '_key'); if (KEYS.some(k => k[0] === v)) hot = v; } catch (e) {}
+  async function setKey() { if (!host.hotkey) return; const bad = !(await host.hotkey(hot)); if (bad !== keyBad) { keyBad = bad; if (belling) draw(); } }
+  function keySel() { const q = el('select'); q.setAttribute('aria-label', '숨기기 단축키'); KEYS.forEach(([v, n]) => { const o = el('option', '', n); o.value = v; o.selected = v === hot; q.append(o); }); q.onchange = () => { hot = q.value; try { localStorage.setItem(OLD + '_key', hot); } catch (e) {} setKey(); }; return q; }
   function bellBox() {
     const b = el('div', 'bell'), row = (n, ...x) => { const d = el('div'); d.append(el('span', '', n), ...x); return d; }, seg = el('div', 'seg'), i = el('input');
     [5, 10, 15, 30].forEach(m => { const k = btn(bell.on && bell.min === m ? 'on' : '', m + '분', () => { bell.on = true; bell.min = m; bellSave(); draw(); }, m + '분 전에 알림'); k.setAttribute('aria-pressed', bell.on && bell.min === m); seg.append(k); }); const off = btn(bell.on ? '' : 'on', '끔', () => { bell.on = false; bellSave(); draw(); }, '알림 끄기'); off.setAttribute('aria-pressed', !bell.on); seg.append(off);
-    i.type = 'range'; i.min = 0; i.max = 100; i.step = 5; i.value = bell.vol; i.setAttribute('aria-label', '알림 소리 크기'); i.oninput = () => { bell.vol = Number(i.value); bellSave(); }; b.append(row('시작 전', seg), row('소리', i, btn('try', '들어보기', chime)), row('자기 전', nightSel(), el('em', '', '소리 없이 표시'))); return b;
+    i.type = 'range'; i.min = 0; i.max = 100; i.step = 5; i.value = bell.vol; i.setAttribute('aria-label', '알림 소리 크기'); i.oninput = () => { bell.vol = Number(i.value); bellSave(); }; b.append(row('시작 전', seg), row('소리', i, btn('try', '들어보기', chime)), row('자기 전', nightSel(), el('em', '', '소리 없이 표시')), ...(host.hotkey ? [row('단축키', keySel(), el('em', keyBad ? 'bad' : '', keyBad ? '이미 쓰는 키예요' : '숨기기 / 보이기'))] : [])); return b;
   }
 
   /* 그리기 */
@@ -281,54 +334,75 @@
   const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text !== undefined) e.textContent = text; return e; };
   const btn = (cls, text, fn, label) => { const b = el('button', cls, text); b.type = 'button'; b.onclick = fn; if (label) b.setAttribute('aria-label', label); return b; };
   const change = f => { f(); save(); draw(); };
+  /** 쓴 티켓 돌려놓기 */
+  const refund = (x, t) => { if (x.tk && S.done[x.id] && S.done[x.id].u) setTickets((tickets(t) || 0) + S.done[x.id].u, t); };
   function tick(x, c) {
-    if (x.tk && !isDone(x, c, Date.now())) { const n = tickets(Date.now()); asking = n ? 'use' : 'set'; askN = n ? 1 : 0; if (small && asking === 'set') return fold(); return draw(true); }
-    change(() => { const t = Date.now(), n = got(x, c, t); if (n >= need(x)) { if (x.tk && S.done[x.id].u) setTickets((tickets(t) || 0) + S.done[x.id].u, t); delete S.done[x.id]; } else { S.done[x.id] = { k: keyOf(c, t, x), n: n + 1 }; if (n + 1 >= need(x)) fresh = x.id; } });
+    if (x.tk && !isDone(x, c, Date.now())) { const n = tickets(Date.now()); if (asking && askC === S.id) { asking = ''; return draw(); } asking = n ? 'use' : 'set'; askC = S.id; askN = n ? 1 : 0; if (small && asking === 'set') { all = true; tab = 'd'; return fold(); } return draw(true); }
+    asking = ''; change(() => { const t = Date.now(), n = got(x, c, t); if (n >= need(x)) { refund(x, t); delete S.done[x.id]; } else { S.done[x.id] = { k: keyOf(c, t, x), n: n + 1 }; if (n + 1 >= need(x)) fresh = S.id + x.id; } });
     fresh = '';
   }
   /** 이번(오늘 또는 이번 주)만 건너뜀. 초기화되면 다시 나옴 */
-  function pass(x, c) { change(() => { const t = Date.now(); if (passed(x, c, t)) delete S.done[x.id]; else S.done[x.id] = { k: keyOf(c, t, x), n: 0, p: 1 }; }); }
+  function pass(x, c) { asking = ''; change(() => { const t = Date.now(); if (passed(x, c, t)) return delete S.done[x.id]; if (isDone(x, c, t)) refund(x, t); S.done[x.id] = { k: keyOf(c, t, x), n: 0, p: 1 }; }); }
   /** 레이드 줄: 처음에는 티켓 수량을 묻고, 완료를 누르면 몇 장 썼는지 물음 */
   function ticketRow(x, c, t) {
-    const n = tickets(t), set = asking === 'set' || n === null, max = set ? 99 : n, f = el('form', 'row tkf'), tx = el('div', 't'), w = el('div', 'qty'), i = el('input'), ok = el('button', 'ok', set ? '저장' : '확인'); f.dataset.id = x.id;
+    const ch = S, who = D.cs.length > 1 ? ch.name + ' · ' : '', n = tickets(t), set = asking === 'set' || n === null, max = set ? 99 : n, f = el('form', 'row tkf'), tx = el('div', 't'), w = el('div', 'qty'), i = el('input'), ok = el('button', 'ok', set ? '저장' : '확인'); f.dataset.id = x.id;
     if (set && n === null && asking !== 'set') askN = Math.min(askN, TMAX);
     const put = v => { askN = Math.min(max, Math.max(set ? 0 : 1, Math.round(v) || 0)); i.value = askN; };
-    tx.append(el('b', '', set ? '레이드 티켓 몇 장 있어요?' : '티켓 몇 장 썼어요?'), el('small', '', set ? (n === 0 && asking === 'set' ? '지금 0장이에요. 실제 수량을 넣어 주세요' : '매일 05:00에 1장씩 자동으로 더해요') : '지금 ' + n + '장 → ' + '쓴 만큼 빼고 저장해요'));
+    tx.append(el('b', '', who + (set ? '레이드 티켓 몇 장 있어요?' : '티켓 몇 장 썼어요?')), el('small', '', set ? (n === 0 && asking === 'set' ? '지금 0장이에요. 실제 수량을 넣어 주세요' : '매일 05:00에 1장씩 자동으로 더해요') : '지금 ' + n + '장 → ' + '쓴 만큼 빼고 저장해요'));
     i.value = askN; i.inputMode = 'numeric'; i.maxLength = 2; i.setAttribute('aria-label', set ? '현재 티켓 수량' : '사용한 티켓 수량'); i.onfocus = () => i.select(); i.onchange = () => put(Number(i.value.replace(/\D/g, '')));
     w.append(btn('', '−', () => put(askN - 1), '줄이기'), i, btn('', '+', () => put(askN + 1), '늘리기')); ok.type = 'submit';
-    f.onsubmit = e => { e.preventDefault(); put(Number(i.value.replace(/\D/g, ''))); const v = askN, u = Date.now(); asking = ''; askN = 1; if (set) change(() => setTickets(v, u)); else { fresh = x.id; change(() => { setTickets(tickets(u) - v, u); S.done[x.id] = { k: keyOf(c, u), n: 1, u: v }; }); fresh = ''; } };
-    const row = el('div', 'tkc'); row.append(w, ok); if (n !== null) row.append(btn('no', '취소', () => { asking = ''; draw(); })); f.append(tx, row); return f;
+    f.onsubmit = e => { e.preventDefault(); put(Number(i.value.replace(/\D/g, ''))); const v = askN, u = Date.now(); asking = ''; askN = 1; as(ch, () => { if (set) change(() => setTickets(v, u)); else { fresh = ch.id + x.id; change(() => { setTickets(tickets(u) - v, u); S.done[x.id] = { k: keyOf(c, u), n: 1, u: v }; }); fresh = ''; } }); };
+    const row = el('div', 'tkc'); row.append(w, ok); row.append(btn('no', '취소', () => { asking = ''; draw(); })); f.append(tx, row); return f;
   }
-  function line(r, t) {
-    if (r.x.tk && !r.done && !r.pass && (asking || tickets(t) === null)) return ticketRow(r.x, r.c, t);
-    const { x, c, done } = r, d = el('div', 'row' + (done ? ' done' + (fresh === x.id ? ' stamp' : '') : r.pass ? ' pass' : now(x, c, t) ? ' now' : '')), tx = el('div', 't'), n = got(x, c, t);
-    const sub = x.shop ? (x.shop === '직접 추가' ? '매주' : x.step ? n + ' / ' + x.q + '회' : x.q + '개' + (x.q < x.max ? ' (한도 ' + x.max + ')' : '')) : x.two ? x.s + ' · ' + twoEnd(x, t) + ' 초기화' : x.dow !== undefined && now(x, c, t) ? x.s.replace(/^.요일/, '오늘') : x.s;
-    tx.append(el('b', '', x.n)); if (sub) tx.append(el('small', '', sub));
-    if (x.two && !done && !r.pass && soonWord(daysTo(twoEndAt(x, t), t))) { d.classList.add('tkwarn'); tx.lastChild.className = 'warn'; }
-    if (x.tk && tickets(t) !== null) { const k = tickets(t), m = el('small', k >= TMAX ? 'max' : k >= 8 ? 'warn' : '', '티켓 ' + k + ' / ' + TMAX + '장' + (done && S.done[x.id].u ? ' (' + S.done[x.id].u + '장 씀)' : ''));
-      if (k >= 8) { d.classList.add(k >= TMAX ? 'tkmax' : 'tkwarn'); tx.append(el('small', k >= TMAX ? 'max' : 'warn', k >= TMAX ? '⚠ 가득 찼어요. 써야 다시 쌓여요' : '⚠ ' + (TMAX - k === 1 ? '내일' : TMAX - k + '일 뒤') + ' 가득 차요')); }
-      if (!done) m.append(btn('edit', '수정', () => { asking = 'set'; askN = k; delete S.done[x.id]; draw(true); }, '티켓 수량 수정')); tx.append(m); } d.dataset.id = x.id;
-    d.append(tx, btn('ok', done ? '완료됨' : '완료', () => tick(x, c), x.n + (done ? ' 완료 취소' : ' 완료')), btn('no', '패스', () => pass(x, c), x.n + (r.pass ? ' 패스 취소' : ' 패스')));
-    if (x.mine) d.append(btn('del', '×', () => change(() => { S.mine = S.mine.filter(y => y.id !== x.id); delete S.done[x.id]; }), x.n + ' 삭제'));
-    return d;
+  /** 전체 표: 세로는 숙제, 가로는 캐릭터. 완료와 패스는 여기에서만 */
+  function table(t) {
+    const LL = D.cs.map(c => as(c, () => lists(t)[tab])), M = master().filter(x => LL.some(L => L.some(r => r.x.id === x.id))), tb = el('table', 'tb' + (D.cs.length > 3 ? ' many' : '') + (brush === 'p' ? ' skip' : '')), hd = el('thead'), hr = el('tr'), bd = el('tbody'), h0 = el('th', 'lab'), br = el('div', 'brush');
+    [['y', '완료'], ['p', '패스']].forEach(([k, n]) => { const b = btn(k === brush ? 'on' : '', n, () => { brush = k; draw(); }, '칸을 누르면 ' + n); b.setAttribute('aria-pressed', k === brush); br.append(b); }); h0.append(br); hr.append(h0);
+    D.cs.forEach((c, i) => { const h = el('th'), a = LL[i].filter(r => r.done || r.pass).length, b = btn('who' + (LL[i].length && a === LL[i].length ? ' fin' : ''), '', () => pick(i), c.name + ' 숙제 고르기'); b.title = c.name; b.append(el('b', '', c.name), el('small', '', LL[i].length ? a + '/' + LL[i].length : '–')); h.append(b); hr.append(h); }); hd.append(hr);
+    let g = ''; M.forEach(x => {
+      const c = x.shop ? x.c : tab, R = LL.map(L => L.find(r => r.x.id === x.id)), on = R.filter(Boolean), fin = on.every(r => r.done || r.pass), hot2 = !x.shop && now(x, c, t) && !fin, tr = el('tr', (hot2 ? 'now' : fin ? 'fin' : '') + (x.tk || x.shop && !x.mine ? ' two' : '')), th = el('th');
+      if (x.shop && group(x) !== g) { g = group(x); const s = el('tr', 'shop'), k = el('th', '', x.shop); k.colSpan = D.cs.length + 1; k.append(el('i', '', c === 'd' ? '매일' : '매주')); s.append(k); bd.append(s); }
+      th.append(el('b', '', x.n)); const last = x.two && soonWord(daysTo(twoEndAt(x, t), t)), sub = x.shop ? '' : x.two ? twoEnd(x, t) + ' 초기화' : x.dow !== undefined ? (hot2 ? '오늘 ' : '화 ') + '21:30\n(입장 21:10)' : x.at || x.mine || D.cs.length < 4 ? x.s : '';
+      if (sub) th.append(el('small', last && !fin ? 'warn' : '', sub)); if (x.tk) { const v = Math.max(...D.cs.map((q, i) => (R[i] ? as(q, () => tickets(t) || 0) : 0))); if (v >= 8) th.append(el('small', v >= TMAX ? 'max' : 'warn', v >= TMAX ? '⚠ 티켓 가득' : '⚠ 곧 가득 차요')); }
+      th.scope = 'row'; tr.dataset.id = x.id; tr.append(th); R.forEach((r, i) => tr.append(cell(r, D.cs[i], t))); bd.append(tr);
+      const ai = x.tk && asking ? D.cs.findIndex(q => q.id === askC) : -1; if (ai >= 0 && R[ai] && !R[ai].done) { const a = el('tr', 'ask'), d = el('td'); d.colSpan = D.cs.length + 1; d.append(as(D.cs[ai], () => ticketRow(x, c, t))); a.append(d); bd.append(a); }
+    });
+    tb.append(hd, bd); return [tb, M.length];
+  }
+  function cell(r, ch, t) {
+    const d = el('td'); if (!r) { d.className = 'na'; d.textContent = '·'; d.title = ch.name + ' 탭에서 켤 수 있어요'; return d; }
+    return as(ch, () => {
+      const { x, c, done } = r, n = got(x, c, t), k = x.tk ? tickets(t) : 0, b = btn('ck' + (done ? ' y' : r.pass ? ' p' : '') + (fresh === ch.id + x.id ? ' stamp' : '') + (x.tk && asking && askC === ch.id && !done ? ' sel' : ''), '', () => as(ch, () => (brush === 'p' ? pass : tick)(x, c)), ch.name + ' ' + x.n + (done ? ' 완료됨' : r.pass ? ' 패스함' : ' 아직 안 함'));
+      b.append(el('i', '', r.pass ? '패스' : '')); b.dataset.k = ch.id + x.id; b.oncontextmenu = e => { e.preventDefault(); as(ch, () => pass(x, c)); };
+      if (x.tk) b.append(el('em', k >= TMAX ? 'max' : k >= 8 ? 'warn' : '', k === null ? '몇 장?' : k + '장' + (done && D.cs.length < 4 ? ' 남음' : ''))); else if (x.shop && !x.mine) b.append(el('em', '', x.step ? n + '/' + x.q : x.q + '개')); d.append(b); return d;
+    });
   }
   const subh = (shop, c) => { const h = el('div', 'sub', shop); h.append(el('i', '', c === 'd' ? '매일' : '매주')); return h; };
-  function addBox(c, hint) {
-    const f = el('form', 'add'), i = el('input'), b = el('button', '', '추가'); i.placeholder = hint; i.maxLength = 24; i.setAttribute('aria-label', hint); b.type = 'submit';
-    f.append(i, b); f.onsubmit = e => { e.preventDefault(); const n = i.value.trim(); if (!n) return i.focus(); change(() => S.mine.push({ id: 'm' + Date.now(), n, c })); const j = root.querySelector('.add input'); if (j) j.focus(); };
-    return f;
+  /** 직접 추가: 매일, 매주, 한 번만. 살 것은 매일, 매주 */
+  function newBox() {
+    const shop = tab === 's', P = shop ? [['w', '매주'], ['d', '매일']] : [['d', '매일'], ['w', '매주'], ['1', '한 번만']], b = el('form', 'new'), i = el('input'), g = el('div', 'seg'), ok = el('button', 'go', '추가'), row = el('div'); let per = P.some(v => v[0] === newP) ? newP : shop ? 'w' : tab;
+    i.type = 'text'; i.maxLength = 24; i.placeholder = shop ? '물건 이름' : '예: 강화 재료 캐기'; i.setAttribute('aria-label', shop ? '물건 이름' : '숙제 이름'); ok.type = 'submit';
+    P.forEach(([k, n]) => { const q = btn(k === per ? 'on' : '', n, () => { newP = per = k; [...g.children].forEach((z, j) => { z.className = P[j][0] === k ? 'on' : ''; z.setAttribute('aria-pressed', P[j][0] === k); }); }); q.setAttribute('aria-pressed', k === per); g.append(q); });
+    row.append(g, ok); b.append(el('b', '', shop ? '목록에 없는 물건 추가' : '숙제 직접 추가'), i, row); let e = null;
+    if (D.cs.length > 1) { const l = el('label', '', ''); e = el('input'); e.type = 'checkbox'; e.checked = newAll; e.onchange = () => { newAll = e.checked; }; l.append(e, '모든 캐릭터에 추가'); b.append(l); }
+    b.onsubmit = v => { v.preventDefault(); const n = i.value.trim(); if (!n) return i.focus(); const x = { id: 'm' + Date.now(), n, c: shop ? 's' : per === '1' ? 'd' : per }; if (shop) x.p = per; if (per === '1') x.once = 1; newP = ''; if (!shop) tab = x.c; change(() => { D.mine.push(x); if (e && !e.checked) D.cs.forEach(q => { if (q !== S) q.off[x.id] = 1; }); }); const w = root.querySelector('[data-id="' + x.id + '"]'); if (w) w.scrollIntoView({ block: 'center' }); };
+    return b;
   }
-  /* 목록 편집: 끌어서 순서 바꾸기, 항상 패스 */
-  function saveOrder(ids) { change(() => { const all = tasks('d').concat(tasks('w')).map(x => x.id).concat(SHOP.flatMap(v => v[2].map(g => g[0])), own('s').map(x => x.id)), now0 = S.ord.concat(all.filter(i => !S.ord.includes(i))), set = new Set(ids); let k = 0; S.ord = now0.filter(i => all.includes(i)).map(i => (set.has(i) ? ids[k++] : i)); }); }
-  const editItems = () => (tab === 's' ? shopSorted(goods().filter(x => x.q).concat(own('s').map(x => Object.assign(x, { c: 'w', shop: '직접 추가' })))) : sorted(tasks(tab)));
-  function move(x, to) { const L = editItems().filter(y => group(y) === group(x)).map(y => y.id), i = L.indexOf(x.id); to = Math.max(0, Math.min(L.length - 1, to)); if (to === i) return; L.splice(i, 1); L.splice(to, 0, x.id); saveOrder(L); }
-  function editRow(x) {
-    const off = !!S.off[x.id], d = el('div', 'row erow' + (off ? ' off' : '')), g = btn('grip', '', () => {}, x.n + ' 순서 바꾸기. 위아래 화살표 키로도 옮길 수 있습니다'), tx = el('div', 't'); d.dataset.id = x.id; d.dataset.g = group(x);
+  /* 캐릭터 탭: 할 숙제 켜고 끄기, 끌어서 순서 바꾸기 */
+  function saveOrder(ids) { change(() => { const ids0 = tasks('d').concat(tasks('w')).map(x => x.id).concat(SHOP.flatMap(v => v[2].map(g => g[0])), own('s').map(x => x.id)), now0 = D.ord.concat(ids0.filter(i => !D.ord.includes(i))), set = new Set(ids); let k = 0; D.ord = now0.filter(i => ids0.includes(i)).map(i => (set.has(i) ? ids[k++] : i)); }); }
+  function move(x, to) { const L = master().filter(y => group(y) === group(x)).map(y => y.id), i = L.indexOf(x.id); to = Math.max(0, Math.min(L.length - 1, to)); if (to === i) return; L.splice(i, 1); L.splice(to, 0, x.id); saveOrder(L); }
+  function setRow(x, t) {
+    if (x.tk && asking === 'set' && askC === S.id) return ticketRow(x, 'd', t);
+    const off = x.shop && !x.mine ? !x.q : !!S.off[x.id], d = el('div', 'row erow' + (off ? ' off' : '') + (x.shop ? ' shopr' : '')), g = btn('grip', '', () => {}, x.n + ' 순서 바꾸기. 위아래 화살표 키로도 옮길 수 있습니다'), tx = el('div', 't'), sub = x.shop ? (x.mine ? '' : '한도 ' + x.max + (x.step ? '회' : '개')) : x.s; d.dataset.id = x.id; d.dataset.g = group(x);
     g.innerHTML = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 5h10M3 8h10M3 11h10" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>';
-    tx.append(el('b', '', x.n)); if (off) tx.append(el('small', '', '목록에 나오지 않아요')); d.append(g, tx);
-    if (x.mine) d.append(btn('del', '×', () => change(() => { S.mine = S.mine.filter(y => y.id !== x.id); delete S.done[x.id]; delete S.off[x.id]; }), x.n + ' 삭제'));
-    if (!x.shop) { const k = btn('ever' + (off ? ' on' : ''), '항상 패스', () => change(() => { if (off) delete S.off[x.id]; else S.off[x.id] = 1; }), x.n + ' 항상 패스'); k.setAttribute('aria-pressed', off); d.append(k); }
-    g.onkeydown = e => { const v = e.key === 'ArrowUp' ? -1 : e.key === 'ArrowDown' ? 1 : 0; if (!v) return; e.preventDefault(); const L = editItems().filter(y => group(y) === group(x)); move(x, L.findIndex(y => y.id === x.id) + v); const q = root.querySelector('[data-id="' + x.id + '"] .grip'); if (q) q.focus(); };
+    tx.append(el('b', '', x.n)); if (sub) tx.append(el('small', '', sub)); if (x.tk) { const k = tickets(t), m = el('small', '', k === null ? '티켓 수량 없음' : '티켓 ' + k + ' / ' + TMAX + '장'); m.append(btn('edit', k === null ? '입력' : '수정', () => { asking = 'set'; askC = S.id; askN = k || 0; draw(true); }, '티켓 수량 수정')); tx.append(m); } d.append(g, tx);
+    if (x.mine) d.append(btn('del' + (delId === x.id ? ' sure' : ''), delId === x.id ? '정말 삭제' : '×', () => { if (delId !== x.id) { delId = x.id; return draw(); } delId = ''; change(() => { D.mine = D.mine.filter(y => y.id !== x.id); D.cs.forEach(q => { delete q.done[x.id]; delete q.off[x.id]; }); }); }, x.n + ' 삭제'));
+    if (x.shop && !x.mine && !off) {
+      const w = el('div', 'qty'), i = el('input'), q = x.q, by = x.max >= 100 ? 10 : 1, set = v => change(() => { S.buy[x.id] = Math.min(x.max, Math.max(1, Math.round(v) || 1)); }); i.value = q; i.inputMode = 'numeric'; i.setAttribute('aria-label', x.n + ' 수량');
+      i.onchange = () => set(Number(i.value.replace(/\D/g, ''))); w.append(btn('', '−', () => set(q - by), x.n + ' 줄이기'), i, btn('', '+', () => set(q === 1 && by > 1 ? by : q + by), x.n + ' 늘리기')); d.append(w);
+    }
+    const k = btn('tog' + (off ? '' : ' on'), '', () => change(() => { if (x.shop && !x.mine) { if (off) S.buy[x.id] = x.max; else delete S.buy[x.id]; } else if (off) delete S.off[x.id]; else S.off[x.id] = 1; }), x.n); k.setAttribute('role', 'switch'); k.setAttribute('aria-checked', !off); k.dataset.k = 't' + x.id; d.append(k);
+    g.onkeydown = e => { const v = e.key === 'ArrowUp' ? -1 : e.key === 'ArrowDown' ? 1 : 0; if (!v) return; e.preventDefault(); const L = master().filter(y => group(y) === group(x)); move(x, L.findIndex(y => y.id === x.id) + v); const q = root.querySelector('[data-id="' + x.id + '"] .grip'); if (q) q.focus(); };
     g.onpointerdown = e => {
       if (e.button) return; e.preventDefault(); const list = d.parentNode, R = [...list.querySelectorAll('.erow')].filter(v => v.dataset.g === d.dataset.g), from = R.indexOf(d); let to = from, y = e.clientY, raf = 0;
       const box = R.map(v => ({ v, top: v.offsetTop, h: v.offsetHeight })), me = box[from], y0 = e.clientY + list.scrollTop, lo = box[0].top - me.top, last = box[box.length - 1], hi = last.top + last.h - me.top - me.h;
@@ -344,23 +418,10 @@
     };
     return d;
   }
-  function drawEdit(list) {
-    const h = el('div', 'ehead'); h.append(el('span', '', tab === 's' ? '왼쪽 손잡이를 끌어 순서를 바꾸세요' : '손잡이를 끌어 순서를 바꾸고, 안 하는 숙제는 항상 패스를 켜세요'), btn('', '편집 끝', () => { editing = false; draw(); })); list.append(h);
-    let g = ''; editItems().forEach(x => { if (x.shop && group(x) !== g) { g = group(x); list.append(subh(x.shop, x.c)); } list.append(editRow(x)); }); if (!editItems().length) list.append(el('div', 'none', '고른 물건이 없습니다.'));
-  }
-  function drawPick(list) {
-    const h = el('div', 'sub', '살 것을 켜고 수량을 정하세요'); list.append(h);
-    for (const [shop, c, L] of SHOP) {
-      list.append(subh(shop, c));
-      for (const [id, n, max, step] of L) {
-        const q = S.buy[id] || 0, d = el('div', 'row' + (q ? '' : ' off')), tx = el('div', 't'); d.dataset.id = id; tx.append(el('b', '', n), el('small', '', '한도 ' + max + (step ? '회' : '개'))); d.append(tx);
-        if (q) {
-          const w = el('div', 'qty'), i = el('input'), by = max >= 100 ? 10 : 1, set = v => change(() => { S.buy[id] = Math.min(max, Math.max(1, Math.round(v) || 1)); }); i.value = q; i.inputMode = 'numeric'; i.setAttribute('aria-label', n + ' 수량');
-          i.onchange = () => set(Number(i.value.replace(/\D/g, ''))); w.append(btn('', '−', () => set(q - by), n + ' 줄이기'), i, btn('', '+', () => set(q === 1 && by > 1 ? by : q + by), n + ' 늘리기')); d.append(w);
-        }
-        d.append(btn('sw' + (q ? ' on' : ''), q ? '끄기' : '켜기', () => change(() => { if (q) delete S.buy[id]; else S.buy[id] = max; }), n + (q ? ' 끄기' : ' 켜기'))); list.append(d);
-      }
-    }
+  function drawSet(list, t) {
+    const h = el('div', 'ehead'); h.append(el('span', '', tab === 's' ? '살 것을 켜고 수량을 정하세요.\n체크는 전체 표에서 해요.' : '할 숙제만 켜 두세요.\n체크는 전체 표에서 해요.'), btn('', D.cs.length > 1 ? '캐릭터 수정' : '이름 바꾸기', rename)); list.append(h);
+    let g = ''; master().filter(x => !spent(x, t)).forEach(x => { if (x.shop && group(x) !== g) { g = group(x); list.append(subh(x.shop, x.c)); } list.append(setRow(x, t)); });
+    list.append(newBox()); if (D.cs.length > 1) list.append(el('div', 'tip', '순서는 모든 캐릭터가 같이 써요.'));
   }
   /** 진행률만큼 차오르는 달 */
   function moon(f) { const R = 7, x = (R * Math.abs(1 - 2 * f)).toFixed(2); return '<svg class="moon" viewBox="-8 -8 16 16" aria-hidden="true"><circle r="7"/>' + (f > 0 ? '<path d="M0 -7A7 7 0 0 1 0 7A' + x + ' 7 0 0 ' + (f < .5 ? 0 : 1) + ' 0 -7z"/>' : '') + '</svg>'; }
@@ -374,50 +435,41 @@
   }
   async function pull() { const r = await host.next(); if (!r) return; const was = linked; linked = r.linked; if (r.ok) guild = r.next; else if (!linked) guild = null; if (was !== linked) draw(); else clock(); }
   function draw(focus) {
-    const t = Date.now(), L = lists(t), old = root.querySelector('.list'), y = old && old.dataset.v === tab + picking + editing ? old.scrollTop : 0;
+    S = D.cs[D.cur]; const t = Date.now(); prune(t); const V = tab + (all ? '' : S.id), LS = D.cs.map(c => as(c, () => lists(t))), L = { d: LS.flatMap(l => l.d), w: LS.flatMap(l => l.w), s: LS.flatMap(l => l.s) }, old = root.querySelector('.list'), y = old && old.dataset.v === V ? old.scrollTop : 0, fk = document.activeElement && document.activeElement.dataset.k;
     const top = el('div', 'top'), nx = el('div', 'next'), tabs = el('div', 'tabs'), list = el('div', 'list'), left = el('div', 'left'), foot = el('div', 'foot'); foot.append(el('span'),  btn('', linked ? '문파 일정 연결됨' : '문파 일정 연결', () => { linking = !linking; linkMsg = ''; draw(); const i = root.querySelector('.link input'); if (i) i.focus(); }));
     const ico = d => '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + d + '</svg>', cb = (d, f, name) => { const b = btn('', '', f, name); b.innerHTML = ico(d); b.title = name; return b; }, ctl = el('div', 'ctl');
-    if (!small) ctl.append(cb('<path d="M4 11V7.2a4 4 0 0 1 8 0V11l1.2 1.4H2.8z"/><path d="M6.8 14.2h2.4"/>' + (bell.on ? '' : '<path d="M2.5 2.5l11 11"/>'), () => { belling = !belling; dimming = false; draw(); }, bell.on ? '알림 (' + bell.min + '분 전)' : '알림 꺼짐'));
-    ctl.append(cb('<circle cx="8" cy="8" r="6"/><path d="M8 2a6 6 0 0 1 0 12z" fill="currentColor"/>', () => { dimming = !dimming; belling = false; draw(); const i = root.querySelector('.dim input'); if (i) i.focus(); }, '투명도'), small ? cb('<path d="M4 6l4 4 4-4"/>', fold, '펼치기') : cb('<path d="M4 10l4-4 4 4"/>', fold, '작게'), cb('<path d="M4 4l8 8M12 4l-8 8"/>', () => host.close(), '닫기'));
+    if (!small) ctl.append(cb('<path d="M4 11V7.2a4 4 0 0 1 8 0V11l1.2 1.4H2.8z"/><path d="M6.8 14.2h2.4"/>' + (bell.on ? '' : '<path d="M2.5 2.5l11 11"/>'), () => { belling = !belling; dimming = timing = false; draw(); }, bell.on ? '알림 (' + bell.min + '분 전)' : '알림 꺼짐'));
+    if (!small) ctl.prepend(cb('<circle cx="8" cy="9.2" r="5"/><path d="M8 6.6v2.6l1.7 1.2M6.4 1.8h3.2"/>', () => { timing = !timing; belling = dimming = false; draw(); const i = root.querySelector('.tmr input'); if (i) i.focus(); }, '타이머'));
+    ctl.append(cb('<circle cx="8" cy="8" r="6"/><path d="M8 2a6 6 0 0 1 0 12z" fill="currentColor"/>', () => { dimming = !dimming; belling = timing = false; draw(); const i = root.querySelector('.dim input'); if (i) i.focus(); }, '투명도'), small ? cb('<path d="M4 6l4 4 4-4"/>', fold, '펼치기') : cb('<path d="M4 10l4-4 4 4"/>', fold, '작게'), cb('<path d="M4 4l8 8M12 4l-8 8"/>', () => host.close(), '닫기'));
     [['d', '오늘'], ['w', '이번 주'], ['s', '살 것']].forEach(([k, n]) => {
-      const a = L[k].filter(r => r.done || r.pass).length, m = L[k].length, b = btn((k === tab ? 'on' : '') + (m && a === m ? ' full-m' : ''), '', () => { tab = k; picking = false; draw(); });
-      b.innerHTML = moon(m ? a / m : 0); b.append(n); b.setAttribute('aria-pressed', k === tab); if (m) b.append(el('small', '', a + '/' + m)); tabs.append(b);
+      const a = L[k].filter(r => r.done || r.pass).length, m = L[k].length, b = btn((k === tab ? 'on' : '') + (all && m && a === m ? ' full-m' : ''), '', () => { tab = k; asking = delId = newP = ''; draw(); }), mm = LS[D.cur][k].length;
+      b.innerHTML = all ? moon(m ? a / m : 0) : ''; b.append(n); b.setAttribute('aria-pressed', k === tab); if (all ? m : mm) b.append(el('small', '', all ? a + '/' + m : mm + '개')); tabs.append(b);
     });
-    list.dataset.v = tab + picking + editing;
-    const ed = () => btn('elist', '목록 편집', () => { editing = true; picking = false; asking = ''; draw(); root.querySelector('.list').scrollTop = 0; });
-    if (editing) drawEdit(list);
-    else if (tab === 's') {
-      if (picking) drawPick(list);
-      else {
-        if (!L.s.length) list.append(el('div', 'none', '아직 고른 물건이 없습니다. 아래 버튼에서 매일, 매주 살 것을 골라 주세요.'));
-        ['d', 'w'].forEach(c => { const R = L.s.filter(r => r.c === c); if (!R.length) return; let shop = ''; R.forEach(r => { if (r.x.shop !== shop) { shop = r.x.shop; list.append(subh(shop, c)); } list.append(line(r, t)); }); });
-      }
-      list.append(btn('pick', picking ? '다 골랐어요' : '살 것 고르기', () => { picking = !picking; draw(); root.querySelector('.list').scrollTop = 0; }));
-      if (picking) list.append(addBox('s', '목록에 없는 물건 (매주)')); else if (L.s.length > 1) list.append(ed());
-    } else {
-      if (!L[tab].length) list.append(el('div', 'none', '모두 항상 패스로 되어 있습니다. 목록 편집에서 다시 켤 수 있습니다.'));
-      L[tab].forEach(r => list.append(line(r, t)));
-      list.append(addBox(tab, tab === 'd' ? '매일 할 일 추가' : '매주 할 일 추가'), ed());
+    list.dataset.v = V;
+    if (!all) drawSet(list, t);
+    else {
+      const [tb, n] = table(t); if (n) list.append(tb, el('div', 'tip', brush === 'p' ? '칸을 누르면 ' + (tab === 'd' ? '오늘만' : '이번만') + ' 패스해요. 다시 누르면 취소돼요.' : '칸을 누르면 완료돼요. 오른쪽 클릭은 패스예요.'));
+      else { list.append(el('div', 'none', tab === 's' ? '아직 고른 물건이 없습니다. 캐릭터 탭에서 매일, 매주 살 것을 골라 주세요.' : '켜 둔 숙제가 없습니다. 캐릭터 탭에서 할 숙제를 켜 주세요.')); D.cs.forEach((c, i) => list.append(btn('pick', c.name + ' 고르기', () => pick(i)))); }
     }
-    const rest = L.d.concat(L.s.filter(r => r.c === 'd')).filter(r => !r.done && !r.pass), first = rest.find(r => now(r.x, r.c, t)) || rest[0], tx = el('div', 't');   // 작게 볼 때: 다음 할 일 하나만
-    tx.append(el('b', '', first ? first.x.n : '오늘 할 일을 모두 끝냈어요'), el('small', '', first ? (D.cs.length > 1 ? S.name + ' · ' : '') + '오늘 ' + rest.length + '개 남음' : '이번 주 ' + L.w.filter(r => !r.done && !r.pass).length + '개 남음')); if (small && asking === 'use' && first && first.x.tk) { left.append(el('span', 'when'), ticketRow(first.x, first.c, t)); left.classList.add('ask'); } else { left.append(el('span', 'when'), tx);
-    if (first) left.append(btn('ok', '완료', () => tick(first.x, first.c), first.x.n + ' 완료'), btn('no', '패스', () => pass(first.x, first.c), first.x.n + ' 패스')); }
-    root.className = 'ov' + (small ? ' small' : '') + (L.d.length && L.d.every(r => r.done || r.pass) ? ' full' : ''); const hi = !D.asked && !small, wk = !ring && !hi && !!weekSoon(t), nt = !ring && !hi && !wk && nightTime(t) && nightLeft(t).length > 0; root.classList.toggle('ringing', !!ring || wk || nt); root.classList.toggle('calm', wk || nt); root.classList.toggle('moonlit', nt); root.replaceChildren(top, ...(fresher && !small ? [upBox()] : []), left, nx, charBar(t), ...(naming ? [nameBox()] : []), tabs, list, ...(linking && !small ? [linkBox()] : []), foot, ctl, ...(dimming ? [dimBox()] : []), ...(belling && !small ? [bellBox()] : []), ...(ring ? [ringBox()] : wk ? [weekBox(t)] : nt ? [nightBox(t)] : []), ...(hi ? [helloBox()] : [])); list.scrollTop = y; if (hi) root.querySelector('.hello input').focus(); if (focus === true) { const q = root.querySelector('.tkf input'); if (q) { q.focus({ preventScroll: true }); q.closest('.tkf').scrollIntoView({ block: 'nearest' }); } } seen = stamp(t); clock();
+    const rest = D.cs.flatMap((c, i) => LS[i].d.concat(LS[i].s.filter(r => r.c === 'd')).filter(r => !r.done && !r.pass).map(r => Object.assign(r, { ch: c }))), first = rest.find(r => asking && r.x.tk && r.ch.id === askC) || rest.find(r => now(r.x, r.c, t)) || rest[0], tx = el('div', 't');   // 작게 볼 때: 다음 할 일 하나만
+    tx.append(el('b', '', first ? first.x.n : '오늘 할 일을 모두 끝냈어요'), el('small', '', first ? (D.cs.length > 1 ? first.ch.name + ' · ' : '') + '오늘 ' + rest.filter(r => r.ch === first.ch).length + '개 남음' : '이번 주 ' + L.w.filter(r => !r.done && !r.pass).length + '개 남음')); if (small && asking === 'use' && first && first.x.tk) { left.append(el('span', 'when'), as(first.ch, () => ticketRow(first.x, first.c, t))); left.classList.add('ask'); } else { left.append(el('span', 'when'), tx);
+    if (first) left.append(btn('ok', '완료', () => as(first.ch, () => tick(first.x, first.c)), first.x.n + ' 완료'), btn('no', '패스', () => as(first.ch, () => pass(first.x, first.c)), first.x.n + ' 패스')); }
+    root.className = 'ov' + (small ? ' small' : '') + (L.d.length && L.d.every(r => r.done || r.pass) ? ' full' : ''); const hi = !D.asked && !small, wk = !ring && !hi && !!weekSoon(t), nt = !ring && !hi && !wk && nightTime(t) && nightLeft(t).length > 0; root.classList.toggle('ringing', !!ring || wk || nt); root.classList.toggle('calm', wk || nt); root.classList.toggle('moonlit', nt); root.replaceChildren(top, ...(fresher && !small ? [upBox()] : []), left, nx, charBar(), ...(naming ? [nameBox()] : []), tabs, list, ...(linking && !small ? [linkBox()] : []), foot, ctl, ...(dimming ? [dimBox()] : []), ...(belling && !small ? [bellBox()] : []), ...(timing && !small ? [timerBox()] : []), ...(ring ? [ringBox()] : wk ? [weekBox(t)] : nt ? [nightBox(t)] : []), ...(hi ? [helloBox()] : [])); list.scrollTop = y; if (fk) { const q = [...root.querySelectorAll('[data-k]')].find(v => v.dataset.k === fk); if (q) q.focus({ preventScroll: true }); } if (hi) root.querySelector('.hello input').focus(); if (focus === true) { const q = root.querySelector('.tkf input'); if (q) { q.focus({ preventScroll: true }); q.closest('.tkf').scrollIntoView({ block: 'nearest' }); } } seen = stamp(t); clock();
   }
   function clock() {
     if (drag) return; const t = Date.now(); if (seen !== stamp(t)) return draw();   // 초기화 시각이 지나면 체크를 풂
-    const dow = new Date(t + KST).getUTCDay(), E = DAILY.filter(x => x.at && !S.off[x.id]).map(x => { let a = atToday(x, t), w = dow; while (a < t || w === x.notDow) { a += DAY; w = (w + 1) % 7; } return { n: x.n, a }; }).sort((p, q) => p.a - q.a)[0], nx = root.querySelector('.next'), ft = root.querySelector('.foot span');
-    const one = (n, ms, cls) => { const d = el('div', cls + (ms < H ? ' soon' : '')); d.append(el('span', '', ms > 0 ? n + (cls ? ' 시작까지' : '까지') : n), el('b', '', ms > 0 ? span(ms) : '진행 중')); return d; };
-    const G = guild && guild.start && t < guild.start + H ? guild : null, B = E ? { n: E.n, a: E.a } : { n: '초기화', a: dayEnd(t) }, near = G && G.start < B.a + H ? { n: G.name, a: G.start } : B;   // 문파 컨텐츠는 시작하고 1시간까지 '진행 중'
-    nx.replaceChildren(...(G ? [one(G.name, G.start - t, 'guild')] : []), one(B.n, B.a - t, '')); root.querySelector('.when').textContent = fresher && small && (!ring) && Math.floor(t / 4000) % 2 ? '새 업데이트가 있어요 (펼쳐서 적용)' : near.n + (near.a > t ? '까지 ' + span(near.a - t) : ' 진행 중');
+    const dow = new Date(t + KST).getUTCDay(), E = DAILY.filter(x => x.at && D.cs.some(c => !c.off[x.id])).map(x => { let a = atToday(x, t), w = dow; while (a < t || w === x.notDow) { a += DAY; w = (w + 1) % 7; } return { n: x.n, a }; }).sort((p, q) => p.a - q.a)[0], nx = root.querySelector('.next'), ft = root.querySelector('.foot span');
+    const one = (n, ms, cls) => { const d = el('div', cls + (ms < H ? ' soon' : '')); d.append(el('span', '', ms > 0 ? n + (cls === 'mine' ? '' : cls ? ' 시작까지' : '까지') : n), el('b', '', ms > 0 ? span(ms) : '진행 중')); return d; };
+    const G = guild && guild.start && t < guild.start + H ? guild : null, B = E ? { n: E.n, a: E.a } : { n: '초기화', a: dayEnd(t) }, T0 = timers[0], near0 = G && G.start < B.a + H ? { n: G.name, a: G.start } : B, near = T0 && T0.a < near0.a ? T0 : near0;   // 문파 컨텐츠는 시작하고 1시간까지 '진행 중'
+    nx.replaceChildren(...(G ? [one(G.name, G.start - t, 'guild')] : []), ...timers.map(x => one(x.n, x.a - t, 'mine')), one(B.n, B.a - t, '')); root.querySelector('.when').textContent = fresher && small && (!ring) && Math.floor(t / 4000) % 2 ? '새 업데이트가 있어요 (펼쳐서 적용)' : near.n + (near.a > t ? (near === T0 ? ' ' : '까지 ') + span(near.a - t) : ' 진행 중');
     ft.textContent = tab === 'd' ? '오늘 숙제는 ' + span(dayEnd(t) - t) + ' 뒤 초기화' : tab === 'w' ? (soonWord(daysTo(weekEnd(t), t)) ? soonWord(daysTo(weekEnd(t), t)).slice(0, 2) + ' 주간 초기화까지 ' + span(weekEnd(t) - t) : '이번 주 숙제는 ' + span(weekEnd(t) - t) + ' 뒤 초기화') : '매일 ' + span(dayEnd(t) - t) + ' · 매주 ' + span(weekEnd(t) - t) + ' 뒤 초기화';
-    if (ring) { const q = root.querySelector('.ring:not(.week):not(.night) span'); if (q) q.textContent = ring.a > t ? '시작까지 ' + span(ring.a - t) : '지금 시작했어요'; }
+    if (ring) { const q = root.querySelector('.ring:not(.week):not(.night) span'); if (q) q.textContent = ring.tm ? '시간이 다 됐어요' : ring.a > t ? '시작까지 ' + span(ring.a - t) : '지금 시작했어요'; }
     checkBell(t);
     const m = DAILY.concat(WEEKLY).map(x => (now(x, '', t) ? 1 : 0)).join(''); if (clock.m !== undefined && clock.m !== m) { clock.m = m; return draw(); } clock.m = m;
   }
 
   /* 창: 크기, 투명도, 닫기는 앱(main.js)이 처리 */
-  const host = window.host || { size() {}, fade() {}, close() {}, unlink() {}, link: async () => ({ ok: false, error: '앱에서만 연결할 수 있습니다.' }), next: async () => null };
+  const host = window.host || { size() {}, fade() {}, close() {}, unlink() {}, link: async () => ({ ok: false, error: '앱에서만 연결할 수 있습니다.' }), next: async () => null }; setKey();
   if (host.onUpdate) host.onUpdate(() => { fresher = true; draw(); });
   let dim = 1; try { const v = Number(localStorage.getItem(OLD + '_dim')); if (v >= .2 && v <= 1) dim = v; } catch (e) {}
   /** 투명도 조절: 20~100% */
