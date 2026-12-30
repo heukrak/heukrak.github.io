@@ -2,7 +2,7 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
-<meta name="ui" content="3">
+<meta name="ui" content="4">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>heukrak overlay</title>
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src file: data:; base-uri file:; font-src file:; style-src-elem 'unsafe-inline' file:">
@@ -83,6 +83,9 @@
   .ringing::before { content:''; position:absolute; inset:0; z-index:5; pointer-events:none; border:3px solid #ff5a60; box-shadow:inset 0 0 26px rgba(255,70,78,.75); animation:ringing .8s ease-in-out 12 alternate; } @keyframes ringing { from { opacity:1; } to { opacity:.15; } }
   .small .ring { left:84px; right:6px; top:6px; bottom:6px; padding:4px 8px 4px 12px; } .small .ring b { font-size:15px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
 
+  .ring.week { border-color:#ffd27a; background:linear-gradient(100deg,#7a5410,#4a3208); } .ring.week span { color:#ffe9bd; } .ring.week button { color:#5c3d06; }
+  .calm.ringing::before { border-color:#ffc454; box-shadow:inset 0 0 22px rgba(255,196,84,.55); animation-iteration-count:6; animation-fill-mode:forwards; }
+
   /* 레이드 티켓 */
   .row small.warn { color:#ffd27a; } .row small.max { color:#ff9b9f; font-weight:700; } .row.tkwarn:not(.done) { background:linear-gradient(90deg,rgba(255,196,84,.2),transparent 75%); box-shadow:inset 3px 0 #ffc454; } .row.tkmax:not(.done) { background:linear-gradient(90deg,rgba(220,40,48,.34),transparent 80%); box-shadow:inset 3px 0 #e0353c; } .edit { margin-left:7px; padding:0; border:0; background:none; color:#9fdcf5; font-size:11.5px; text-decoration:underline; text-underline-offset:3px; } .edit:hover { color:#fff; }
   .tkf { flex-wrap:wrap; padding:9px 9px 10px 13px; background:linear-gradient(90deg,rgba(95,212,255,.16),rgba(95,212,255,.04)); } .tkf .t { flex:1 0 100%; } .tkc { display:flex; align-items:center; gap:6px; margin-top:5px; } .tkf .qty button { width:32px; height:30px; } .tkf .qty input { width:46px; height:30px; font-weight:700; }
@@ -115,7 +118,8 @@
     { id: 'w1', n: '주간 임무', s: '5개 완료' },
     { id: 'w2', n: '전래동화 비경', s: '5시간' },
     { id: 'w3', n: '승천의 탑', s: '1층부터 다시 도전' },
-    { id: 'w9', n: '차원 점령전', s: '화요일 21:30 (입장 21:10)', dow: 2, al: [21, 10] }
+    { id: 'w9', n: '차원 점령전', s: '화요일 21:30 (입장 21:10)', dow: 2, al: [21, 10] },
+    { id: 'w11', n: '심마의 시련', s: '2주에 한 번', two: '2026-12-30' }
   ];
   // [id, 품목, 한도, 여러 번 나눠 체크할지]
   const SHOP = [
@@ -143,7 +147,15 @@
   const weekKey = t => dayKey(t - (k5(t).getUTCDay() + 4) % 7 * DAY);
   const dayEnd = t => (Math.floor((t + KST - 5 * H) / DAY) + 1) * DAY - KST + 5 * H;
   const weekEnd = t => dayEnd(t) + (6 - (k5(t).getUTCDay() + 4) % 7) * DAY;
-  const keyOf = (c, t) => (c === 'd' ? dayKey(t) : weekKey(t));
+  /** 2주짜리 항목: two 에 적은 수요일 05:00부터 14일씩 한 주기 */
+  const twoKey = (x, t) => { const a = Date.parse(x.two); return new Date(a + Math.floor((Date.parse(dayKey(t)) - a) / (14 * DAY)) * 14 * DAY).toISOString().slice(0, 10); };
+  /** 초기화가 며칠 뒤인지 (한국 날짜 기준). 1 = 내일, 0 = 오늘 새벽 */
+  const daysTo = (e, t) => Math.floor((e + KST) / DAY) - Math.floor((t + KST) / DAY);
+  const soonWord = d => (d === 1 ? '내일' : d === 0 ? '오늘 05:00' : '');
+  const twoEndAt = (x, t) => Date.parse(twoKey(x, t)) + 14 * DAY - KST + 5 * H;
+  const twoEnd = (x, t) => { const a = twoEndAt(x, t), e = new Date(a + KST); return soonWord(daysTo(a, t)) || (e.getUTCMonth() + 1) + '/' + e.getUTCDate() + '(' + '일월화수목금토'[e.getUTCDay()] + ')'; };
+  const stamp = t => dayKey(t) + weekKey(t) + Math.floor((t + KST) / DAY);
+  const keyOf = (c, t, x) => (x && x.two ? twoKey(x, t) : c === 'd' ? dayKey(t) : weekKey(t));
   const span = ms => { const s = Math.max(0, Math.floor(ms / 1000)), d = Math.floor(s / 86400), h = Math.floor(s % 86400 / 3600), m = Math.floor(s % 3600 / 60), p = x => String(x).padStart(2, '0'); return d ? d + '일 ' + h + '시간' : h ? h + ':' + p(m) + ':' + p(s % 60) : m + ':' + p(s % 60); };
   const atToday = (x, t) => Math.floor((t + KST) / DAY) * DAY - KST + x.at[0] * H + x.at[1] * 60e3;
 
@@ -151,9 +163,9 @@
   const own = c => S.mine.filter(x => x.c === c).map(x => ({ id: x.id, n: x.n, s: '', mine: 1 }));
   const tasks = c => (c === 'd' ? DAILY : WEEKLY).concat(own(c));
   const goods = () => SHOP.flatMap(([shop, c, L]) => L.map(([id, n, max, step]) => ({ id, n, max, step, shop, c, q: S.buy[id] || 0 })));
-  const got = (x, c, t) => { const d = S.done[x.id]; return d && d.k === keyOf(c, t) ? d.n : 0; };
+  const got = (x, c, t) => { const d = S.done[x.id]; return d && d.k === keyOf(c, t, x) ? d.n : 0; };
   const need = x => (x.step ? x.q : 1);
-  const isDone = (x, c, t) => got(x, c, t) >= need(x), passed = (x, c, t) => { const d = S.done[x.id]; return !!d && !!d.p && d.k === keyOf(c, t); };
+  const isDone = (x, c, t) => got(x, c, t) >= need(x), passed = (x, c, t) => { const d = S.done[x.id]; return !!d && !!d.p && d.k === keyOf(c, t, x); };
   function lists(t) {
     const sh = goods().filter(x => x.q), own2 = own('s').map(x => Object.assign(x, { c: 'w', q: 1, shop: '직접 추가' })), row = (x, c) => ({ x, c, done: isDone(x, c, t), pass: passed(x, c, t) });
     return { d: tasks('d').filter(x => x.notDow === undefined || x.notDow !== k5(t).getUTCDay()).map(x => row(x, 'd')), w: tasks('w').map(x => row(x, 'w')), s: sh.concat(own2).map(x => row(x, x.c)) };
@@ -165,7 +177,7 @@
   function now(x, c, t) {   // 곧 시작하거나 오늘 열리는 것
     const dow = new Date(t + KST).getUTCDay();
     if (x.at) { const a = atToday(x, t); return dow !== x.notDow && t > a - H && t < a + 30 * 60e3; }
-    return x.dow !== undefined && k5(t).getUTCDay() === x.dow;
+    return x.dow !== undefined && dow === x.dow && t < atToday({ at: x.al }, t) + 55 * 60e3;   // 입장부터 55분 뒤(22:05)면 끝난 것으로 봄
   }
 
   /* 캐릭터 */
@@ -213,6 +225,14 @@
     ring = { n: E.map(e => e.n).join(', '), a: Math.min(...E.map(e => e.a)) }; chime(); draw();
   }
   function upBox() { const b = el('div', 'upd'), x = el('b', '', '새 업데이트가 있어요'); b.setAttribute('role', 'status'); b.append(x, btn('', '지금 적용', () => host.apply(), '새 업데이트 지금 적용')); return b; }
+  /* 주간 초기화 전날 알림 (소리 없음). [확인]을 누르면 그 주에는 다시 안 뜸 */
+  let weekOk = ''; try { weekOk = localStorage.getItem(OLD + '_wk') || ''; } catch (e) {}
+  const weekSoon = t => (weekOk === weekKey(t) ? '' : soonWord(daysTo(weekEnd(t), t)));
+  function weekBox(t) {
+    const b = el('div', 'ring week'), x = el('div', 't'), L = D.cs.map(c => [c.name, as(c, () => { const l = lists(t); return l.w.concat(l.s.filter(r => r.c === 'w')).filter(r => !r.done && !r.pass && !(r.x.two && daysTo(twoEndAt(r.x, t), t) > 1)).length; })]).filter(v => v[1]);
+    b.setAttribute('role', 'status'); x.append(el('b', '', weekSoon(t).slice(0, 2) + ' 주간 초기화돼요'), el('span', '', !L.length ? '주간 숙제를 모두 끝냈어요' : D.cs.length > 1 ? L.map(v => v[0] + '(' + v[1] + '개)').join(', ') + ' 남음' : '수요일 05:00 · ' + L[0][1] + '개 남음'));
+    b.append(x, btn('', '확인', () => { weekOk = weekKey(Date.now()); try { localStorage.setItem(OLD + '_wk', weekOk); } catch (e) {} draw(); }, '주간 초기화 알림 닫기')); return b;
+  }
   function ringBox() { const b = el('div', 'ring'), x = el('div', 't'); b.setAttribute('role', 'alert'); x.append(el('b', '', ring.n), el('span')); b.append(x, btn('', '확인', () => { ring = null; draw(); }, '알림 닫기')); return b; }
   function bellBox() {
     const b = el('div', 'bell'), row = (n, ...x) => { const d = el('div'); d.append(el('span', '', n), ...x); return d; }, seg = el('div', 'seg'), i = el('input');
@@ -227,11 +247,11 @@
   const change = f => { f(); save(); draw(); };
   function tick(x, c) {
     if (x.tk && !isDone(x, c, Date.now())) { const n = tickets(Date.now()); asking = n ? 'use' : 'set'; askN = n ? 1 : 0; if (small && asking === 'set') return fold(); return draw(true); }
-    change(() => { const t = Date.now(), n = got(x, c, t); if (n >= need(x)) { if (x.tk && S.done[x.id].u) setTickets((tickets(t) || 0) + S.done[x.id].u, t); delete S.done[x.id]; } else { S.done[x.id] = { k: keyOf(c, t), n: n + 1 }; if (n + 1 >= need(x)) fresh = x.id; } });
+    change(() => { const t = Date.now(), n = got(x, c, t); if (n >= need(x)) { if (x.tk && S.done[x.id].u) setTickets((tickets(t) || 0) + S.done[x.id].u, t); delete S.done[x.id]; } else { S.done[x.id] = { k: keyOf(c, t, x), n: n + 1 }; if (n + 1 >= need(x)) fresh = x.id; } });
     fresh = '';
   }
   /** 이번(오늘 또는 이번 주)만 건너뜀. 초기화되면 다시 나옴 */
-  function pass(x, c) { change(() => { const t = Date.now(); if (passed(x, c, t)) delete S.done[x.id]; else S.done[x.id] = { k: keyOf(c, t), n: 0, p: 1 }; }); }
+  function pass(x, c) { change(() => { const t = Date.now(); if (passed(x, c, t)) delete S.done[x.id]; else S.done[x.id] = { k: keyOf(c, t, x), n: 0, p: 1 }; }); }
   /** 레이드 줄: 처음에는 티켓 수량을 묻고, 완료를 누르면 몇 장 썼는지 물음 */
   function ticketRow(x, c, t) {
     const n = tickets(t), set = asking === 'set' || n === null, max = set ? 99 : n, f = el('form', 'row tkf'), tx = el('div', 't'), w = el('div', 'qty'), i = el('input'), ok = el('button', 'ok', set ? '저장' : '확인'); f.dataset.id = x.id;
@@ -246,8 +266,9 @@
   function line(r, t) {
     if (r.x.tk && !r.done && !r.pass && (asking || tickets(t) === null)) return ticketRow(r.x, r.c, t);
     const { x, c, done } = r, d = el('div', 'row' + (done ? ' done' + (fresh === x.id ? ' stamp' : '') : r.pass ? ' pass' : now(x, c, t) ? ' now' : '')), tx = el('div', 't'), n = got(x, c, t);
-    const sub = x.shop ? (x.shop === '직접 추가' ? '매주' : x.step ? n + ' / ' + x.q + '회' : x.q + '개' + (x.q < x.max ? ' (한도 ' + x.max + ')' : '')) : x.s;
+    const sub = x.shop ? (x.shop === '직접 추가' ? '매주' : x.step ? n + ' / ' + x.q + '회' : x.q + '개' + (x.q < x.max ? ' (한도 ' + x.max + ')' : '')) : x.two ? x.s + ' · ' + twoEnd(x, t) + ' 초기화' : x.dow !== undefined && now(x, c, t) ? x.s.replace(/^.요일/, '오늘') : x.s;
     tx.append(el('b', '', x.n)); if (sub) tx.append(el('small', '', sub));
+    if (x.two && !done && !r.pass && soonWord(daysTo(twoEndAt(x, t), t))) { d.classList.add('tkwarn'); tx.lastChild.className = 'warn'; }
     if (x.tk && tickets(t) !== null) { const k = tickets(t), m = el('small', k >= TMAX ? 'max' : k >= 8 ? 'warn' : '', '티켓 ' + k + ' / ' + TMAX + '장' + (done && S.done[x.id].u ? ' (' + S.done[x.id].u + '장 씀)' : ''));
       if (k >= 8) { d.classList.add(k >= TMAX ? 'tkmax' : 'tkwarn'); tx.append(el('small', k >= TMAX ? 'max' : 'warn', k >= TMAX ? '⚠ 가득 찼어요. 써야 다시 쌓여요' : '⚠ ' + (TMAX - k === 1 ? '내일' : TMAX - k + '일 뒤') + ' 가득 차요')); }
       if (!done) m.append(btn('edit', '수정', () => { asking = 'set'; askN = k; delete S.done[x.id]; draw(true); }, '티켓 수량 수정')); tx.append(m); } d.dataset.id = x.id;
@@ -312,16 +333,16 @@
     const rest = L.d.concat(L.s.filter(r => r.c === 'd')).filter(r => !r.done && !r.pass), first = rest.find(r => now(r.x, r.c, t)) || rest[0], tx = el('div', 't');   // 작게 볼 때: 다음 할 일 하나만
     tx.append(el('b', '', first ? first.x.n : '오늘 할 일을 모두 끝냈어요'), el('small', '', first ? (D.cs.length > 1 ? S.name + ' · ' : '') + '오늘 ' + rest.length + '개 남음' : '이번 주 ' + L.w.filter(r => !r.done && !r.pass).length + '개 남음')); if (small && asking === 'use' && first && first.x.tk) { left.append(el('span', 'when'), ticketRow(first.x, first.c, t)); left.classList.add('ask'); } else { left.append(el('span', 'when'), tx);
     if (first) left.append(btn('ok', '완료', () => tick(first.x, first.c), first.x.n + ' 완료'), btn('no', '패스', () => pass(first.x, first.c), first.x.n + ' 패스')); }
-    root.className = 'ov' + (small ? ' small' : '') + (L.d.length && L.d.every(r => r.done || r.pass) ? ' full' : ''); root.classList.toggle('ringing', !!ring); root.replaceChildren(top, ...(fresher && !small ? [upBox()] : []), left, nx, charBar(t), ...(naming ? [nameBox()] : []), tabs, list, ...(linking && !small ? [linkBox()] : []), foot, ctl, ...(dimming ? [dimBox()] : []), ...(belling && !small ? [bellBox()] : []), ...(ring ? [ringBox()] : [])); list.scrollTop = y; if (focus === true) { const q = root.querySelector('.tkf input'); if (q) { q.focus({ preventScroll: true }); q.closest('.tkf').scrollIntoView({ block: 'nearest' }); } } seen = dayKey(t) + weekKey(t); clock();
+    root.className = 'ov' + (small ? ' small' : '') + (L.d.length && L.d.every(r => r.done || r.pass) ? ' full' : ''); const wk = !ring && !!weekSoon(t); root.classList.toggle('ringing', !!ring || wk); root.classList.toggle('calm', wk); root.replaceChildren(top, ...(fresher && !small ? [upBox()] : []), left, nx, charBar(t), ...(naming ? [nameBox()] : []), tabs, list, ...(linking && !small ? [linkBox()] : []), foot, ctl, ...(dimming ? [dimBox()] : []), ...(belling && !small ? [bellBox()] : []), ...(ring ? [ringBox()] : wk ? [weekBox(t)] : [])); list.scrollTop = y; if (focus === true) { const q = root.querySelector('.tkf input'); if (q) { q.focus({ preventScroll: true }); q.closest('.tkf').scrollIntoView({ block: 'nearest' }); } } seen = stamp(t); clock();
   }
   function clock() {
-    const t = Date.now(); if (seen !== dayKey(t) + weekKey(t)) return draw();   // 초기화 시각이 지나면 체크를 풂
+    const t = Date.now(); if (seen !== stamp(t)) return draw();   // 초기화 시각이 지나면 체크를 풂
     const dow = new Date(t + KST).getUTCDay(), E = DAILY.filter(x => x.at).map(x => { let a = atToday(x, t), w = dow; while (a < t || w === x.notDow) { a += DAY; w = (w + 1) % 7; } return { n: x.n, a }; }).sort((p, q) => p.a - q.a)[0], nx = root.querySelector('.next'), ft = root.querySelector('.foot span');
     const one = (n, ms, cls) => { const d = el('div', cls + (ms < H ? ' soon' : '')); d.append(el('span', '', ms > 0 ? n + (cls ? ' 시작까지' : '까지') : n), el('b', '', ms > 0 ? span(ms) : '진행 중')); return d; };
     const G = guild && guild.start && t < guild.start + H ? guild : null, B = E ? { n: E.n, a: E.a } : { n: '초기화', a: dayEnd(t) }, near = G && G.start < B.a + H ? { n: G.name, a: G.start } : B;   // 문파 컨텐츠는 시작하고 1시간까지 '진행 중'
     nx.replaceChildren(...(G ? [one(G.name, G.start - t, 'guild')] : []), one(B.n, B.a - t, '')); root.querySelector('.when').textContent = fresher && small && (!ring) && Math.floor(t / 4000) % 2 ? '새 업데이트가 있어요 (펼쳐서 적용)' : near.n + (near.a > t ? '까지 ' + span(near.a - t) : ' 진행 중');
-    ft.textContent = tab === 'd' ? '오늘 숙제는 ' + span(dayEnd(t) - t) + ' 뒤 초기화' : tab === 'w' ? '이번 주 숙제는 ' + span(weekEnd(t) - t) + ' 뒤 초기화' : '매일 ' + span(dayEnd(t) - t) + ' · 매주 ' + span(weekEnd(t) - t) + ' 뒤 초기화';
-    if (ring) { const q = root.querySelector('.ring span'); if (q) q.textContent = ring.a > t ? '시작까지 ' + span(ring.a - t) : '지금 시작했어요'; }
+    ft.textContent = tab === 'd' ? '오늘 숙제는 ' + span(dayEnd(t) - t) + ' 뒤 초기화' : tab === 'w' ? (soonWord(daysTo(weekEnd(t), t)) ? soonWord(daysTo(weekEnd(t), t)).slice(0, 2) + ' 주간 초기화까지 ' + span(weekEnd(t) - t) : '이번 주 숙제는 ' + span(weekEnd(t) - t) + ' 뒤 초기화') : '매일 ' + span(dayEnd(t) - t) + ' · 매주 ' + span(weekEnd(t) - t) + ' 뒤 초기화';
+    if (ring) { const q = root.querySelector('.ring:not(.week) span'); if (q) q.textContent = ring.a > t ? '시작까지 ' + span(ring.a - t) : '지금 시작했어요'; }
     checkBell(t);
     const m = DAILY.concat(WEEKLY).map(x => (now(x, '', t) ? 1 : 0)).join(''); if (clock.m !== undefined && clock.m !== m) { clock.m = m; return draw(); } clock.m = m;
   }
